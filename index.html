@@ -1,0 +1,3012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas, Lilly</title>
+<meta name="theme-color" content="#0A0509">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF6F0;
+  --card: #FFFFFF;
+  --linen: #F2ECE1;
+  --border: #E3D9C6;
+  --border-strong: #D0C2A8;
+  --text: #1F1A17;
+  --muted: #6A5E55;
+  --cranberry: #B8323B;
+  --cranberry-dark: #93232B;
+  --pine: #1E5B3E;
+  --pine-light: #E8F2EC;
+  --gold: #C88928;
+  --gold-light: #FBF3E2;
+  --rose: #D96B77;
+  --rose-light: #FCEEEF;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 8px 28px rgba(31, 26, 23, 0.06);
+  --shadow-sm: 0 2px 10px rgba(31, 26, 23, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--rose-light);
+  color: var(--cranberry);
+}
+
+#global-snow-canvas, #petal-burst-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+}
+
+#petal-burst-canvas {
+  z-index: 95;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(250, 246, 240, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--cranberry);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--cranberry);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: var(--text);
+  background: var(--linen);
+}
+
+.btn.primary {
+  background: var(--cranberry);
+  border-color: var(--cranberry);
+  color: #FFFFFF;
+}
+
+.btn.primary:hover {
+  background: var(--cranberry-dark);
+  border-color: var(--cranberry-dark);
+}
+
+.btn.pine {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #FFFFFF;
+}
+
+.btn.pine:hover {
+  background: #164730;
+}
+
+.btn.active {
+  background: var(--rose-light);
+  border-color: var(--cranberry);
+  color: var(--cranberry);
+}
+
+.btn.gold-active {
+  background: var(--gold-light);
+  border-color: var(--gold);
+  color: #8D5D14;
+}
+
+.btn.pine-active {
+  background: var(--pine-light);
+  border-color: var(--pine);
+  color: var(--pine);
+}
+
+.btn.sm {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+}
+
+main {
+  position: relative;
+  z-index: 5;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 22px 110px 22px;
+}
+
+section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+.sec-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pine);
+  background: var(--pine-light);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.sec-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(1.95rem, 3.8vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.sec-title em {
+  font-style: italic;
+  color: var(--cranberry);
+  font-weight: 400;
+}
+
+.sec-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 660px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.linen-box {
+  background: var(--linen);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.hero-intro {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 32px auto;
+}
+
+.hero-intro h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 5.5vw, 3.8rem);
+  line-height: 1.08;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.hero-intro h1 em {
+  font-style: italic;
+  color: var(--cranberry);
+  font-weight: 400;
+}
+
+.hero-intro p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.yt-layout {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 20px;
+  align-items: start;
+}
+
+.yt-player-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.yt-screen-wrap {
+  position: relative;
+  background: #141210;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background 0.2s ease;
+}
+
+.yt-screen-wrap.ink-mode {
+  background: #FAF6F0;
+}
+
+#ascii-video-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.yt-controls-bar {
+  background: var(--linen);
+  border-top: 1px solid var(--border);
+  padding: 12px 16px 14px 16px;
+}
+
+.yt-scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.yt-scrubber {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+.yt-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cranberry);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+.yt-timecode {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  min-width: 88px;
+  text-align: right;
+}
+
+.yt-buttons-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.yt-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.yt-meta {
+  padding: 16px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.yt-video-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.yt-video-sub {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.yt-playlist {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yt-playlist-head {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.playlist-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.playlist-item:hover {
+  border-color: var(--border-strong);
+  background: var(--linen);
+}
+
+.playlist-item.active {
+  background: var(--rose-light);
+  border-color: var(--rose);
+}
+
+.playlist-thumb {
+  width: 52px;
+  height: 38px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+
+.playlist-info-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.playlist-info-dur {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 22px;
+  align-items: start;
+}
+
+.canvas-frame {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+
+#bouquet-canvas, #tree-canvas, #arcade-canvas, #globe-canvas, #lantern-canvas {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+#bouquet-canvas {
+  height: 460px;
+  background: #FBF8F3;
+  border: 1px solid var(--border);
+}
+
+.tool-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.swatch-btn {
+  justify-content: flex-start;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,0.12);
+}
+
+.text-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: var(--cranberry);
+}
+
+.env-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.env-counter {
+  font-weight: 600;
+  color: var(--cranberry);
+  background: var(--rose-light);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+.envelopes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.envelope-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 16px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 164px;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.envelope-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  background: linear-gradient(160deg, var(--linen) 49%, transparent 50%), linear-gradient(-160deg, var(--linen) 49%, transparent 50%);
+  border-bottom: 1px solid rgba(227, 217, 198, 0.5);
+  pointer-events: none;
+}
+
+.envelope-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--rose);
+}
+
+.envelope-card.opened {
+  background: #FFFDF9;
+  border-color: var(--pine);
+}
+
+.wax-seal {
+  position: relative;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cranberry);
+  color: #FFFFFF;
+  font-family: 'Fraunces', serif;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  box-shadow: 0 3px 8px rgba(184, 50, 59, 0.3);
+}
+
+.envelope-card.opened .wax-seal {
+  background: var(--pine);
+  box-shadow: 0 3px 8px rgba(30, 91, 62, 0.25);
+}
+
+.env-prompt {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  color: var(--text);
+  margin-top: 10px;
+  line-height: 1.3;
+}
+
+.env-status {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 26, 23, 0.48);
+  backdrop-filter: blur(4px);
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.stationery-modal {
+  background: #FFFDF9;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  max-width: 520px;
+  width: 100%;
+  padding: 32px 28px;
+  box-shadow: 0 24px 60px rgba(31, 26, 23, 0.2);
+  position: relative;
+}
+
+.modal-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cranberry);
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.modal-body {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+#tree-canvas {
+  height: 480px;
+  border: 1px solid var(--border);
+}
+
+.arcade-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hud-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hud-pill {
+  background: var(--linen);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+#arcade-canvas {
+  height: 380px;
+  background: #F4EFE6;
+  border: 1px solid var(--border);
+  cursor: ew-resize;
+}
+
+.vouchers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.voucher-card {
+  background: var(--bg);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 12px;
+  padding: 14px;
+  transition: all 0.2s ease;
+}
+
+.voucher-card.unlocked {
+  background: var(--gold-light);
+  border-style: solid;
+  border-color: var(--gold);
+}
+
+.voucher-pts {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.voucher-card.unlocked .voucher-pts {
+  color: #8D5D14;
+}
+
+.voucher-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.voucher-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.globe-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+#globe-canvas {
+  max-width: 560px;
+  height: 460px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.chime-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.chime-keys {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chime-key {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5EFE4 100%);
+  border: 1px solid var(--border-strong);
+  border-bottom: 4px solid #D0C2A8;
+  border-radius: 12px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 8px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+  user-select: none;
+}
+
+.chime-key:hover {
+  border-color: var(--rose);
+}
+
+.chime-key.pressed {
+  transform: translateY(3px);
+  background: var(--rose-light);
+  border-color: var(--cranberry);
+  border-bottom-width: 2px;
+}
+
+.chime-note {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.chime-kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  background: var(--linen);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+#lantern-canvas {
+  height: 400px;
+  border: 1px solid var(--border);
+}
+
+.wish-bar {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.letter-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #FFFDF9;
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 44px 40px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.letter-card h3 {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.8rem;
+  color: var(--cranberry);
+  margin-bottom: 20px;
+}
+
+.letter-card p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+.letter-sign {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--pine);
+  margin-top: 24px;
+}
+
+.warmth-area {
+  text-align: center;
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.warmth-btn {
+  padding: 14px 28px;
+  font-size: 1rem;
+  border-radius: 999px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: var(--text);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  z-index: 150;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 940px) {
+  .yt-layout, .studio-grid {
+    grid-template-columns: 1fr;
+  }
+  .envelopes-grid, .vouchers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .envelopes-grid, .vouchers-grid {
+    grid-template-columns: 1fr;
+  }
+  .chime-keys {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .chime-key {
+    height: 105px;
+  }
+  .letter-card {
+    padding: 28px 22px;
+  }
+  .topbar {
+    padding: 10px 14px;
+  }
+}
+.yt-layout { grid-template-columns: minmax(0,1fr); }
+#yt-playlist-items { display:grid !important; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+.playlist-thumb { font-family:'JetBrains Mono',monospace; white-space:nowrap; }
+@media (max-width:700px) {
+  .yt-screen-wrap { aspect-ratio: 1/1; }
+  .topbar { flex-wrap:wrap; padding:10px 14px; gap:8px; }
+  .nav-links { order:3; width:100%; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; }
+}
+/* ---- pop layout: one screen, everything else pops up ---- */
+html, body { height:100%; overflow:hidden; background:#100D0E; }
+.topbar { display:none; }
+main { position:static; z-index:auto; max-width:none; margin:0; padding:0; }
+#ascii-player { position:fixed; inset:0; padding:0 !important; border:0; }
+#ascii-player .yt-layout { display:block; }
+.yt-player-card { border:0; background:none; box-shadow:none; overflow:visible; }
+.yt-screen-wrap { position:fixed; inset:0; height:100%; aspect-ratio:auto; background:#100D0E; }
+.yt-screen-wrap.boing { animation:boing .45s cubic-bezier(.3,1.8,.5,1); }
+@keyframes boing { 0% { transform:scale(.82); } }
+.hero-intro { position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); left:0; right:0; margin:0 auto; z-index:10; pointer-events:none; }
+.hero-intro .sec-kicker, .hero-intro p, .yt-meta, .yt-scrubber-row, .yt-playlist-head, .playlist-info-dur { display:none; }
+.hero-intro h1 { font-size:clamp(2.1rem,7vw,4.6rem); margin:0; color:#FFF6EC; text-shadow:3px 3px 0 #E23D55, 6px 6px 0 #1E7A52; }
+.hero-intro h1 em { color:inherit; font-style:normal; font-weight:inherit; display:inline; }
+.yt-controls-bar { position:fixed; top:calc(clamp(2.1rem,7vw,4.6rem) * 2.35 + 14px); left:0; right:0; z-index:12; background:none; border:0; padding:0 8px; }
+.yt-buttons-row, .yt-btn-group { justify-content:center; }
+.yt-controls-bar .btn { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.22); color:#FFF6EC; border-radius:99px; }
+.yt-playlist { position:fixed; left:0; right:0; bottom:104px; z-index:12; background:none; border:0; box-shadow:none; padding:0 10px; }
+#yt-playlist-items { display:flex !important; flex-direction:row !important; overflow-x:auto; justify-content:safe center; padding:4px; }
+.playlist-item { width:auto; flex:none; border-radius:99px; padding:5px 14px 5px 5px; background:rgba(255,255,255,.1); color:#FFF6EC; }
+.playlist-item .playlist-info-title { color:inherit; }
+.playlist-item.active { background:#FFF6EC; color:#1F1A17; border-color:#FFD23F; transform:translateY(-3px); }
+.playlist-thumb { width:34px; height:34px; border-radius:50%; font-size:.6rem; }
+#dock { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom,0px)); z-index:65; display:grid; grid-template-columns:repeat(8,1fr); gap:8px; width:min(820px,calc(100vw - 16px)); }
+#dock button { border:0; border-radius:18px; padding:8px 2px; background:var(--c); color:#fff; font:700 .75rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; box-shadow:0 6px 0 rgba(0,0,0,.45); transition:transform .15s cubic-bezier(.3,2,.5,1); }
+#dock button span { display:block; font-size:1.6rem; line-height:1.3; }
+#dock button:hover { transform:translateY(-7px) rotate(-3deg) scale(1.06); }
+#dock button:active { transform:translateY(5px); box-shadow:none; }
+#veil { position:fixed; inset:0; z-index:70; background:rgba(8,4,10,.72); backdrop-filter:blur(7px); display:none; }
+.popped #veil { display:block; }
+main > section:not(#ascii-player) { position:fixed; left:0; right:0; top:0; bottom:0; margin:auto; width:min(1040px,calc(100vw - 20px)); height:max-content; max-height:calc(100% - 20px); overflow:auto; padding:18px 20px; z-index:80; background:var(--bg); border:4px solid #FFD23F; border-radius:28px; box-shadow:0 0 0 6px #E23D55, 0 30px 80px #000; visibility:hidden; }
+main > section.open:not(#ascii-player) { visibility:visible; animation:pop .5s cubic-bezier(.25,1.6,.4,1); }
+@keyframes pop { from { transform:scale(.25) rotate(-7deg); opacity:0; } }
+.pop-x { position:sticky; top:0; float:right; z-index:5; width:44px; height:44px; border-radius:50%; border:0; background:#E23D55; color:#fff; font-size:1.3rem; cursor:pointer; box-shadow:0 4px 0 #8d1f31; }
+section .sec-kicker { display:none; }
+.hero-intro ~ * .sec-kicker { display:none; }
+main .sec-title { font-size:1.9rem; }
+main .sec-sub { margin-bottom:12px; font-size:.9rem; }
+#bouquet-canvas, #tree-canvas { height:min(470px,58vh); }
+#arcade-canvas { height:min(380px,42vh); }
+#globe-canvas { height:min(460px,50vh); }
+#lantern-canvas { height:min(400px,50vh); }
+@media (max-width:700px) {
+  #dock { grid-template-columns:repeat(4,1fr); }
+  .yt-playlist { bottom:172px; }
+  #dock button span { font-size:1.3rem; }
+}
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
+/* ---- for Lilly: black + hot pink ---- */
+html, body, .yt-screen-wrap { background:#0A0509; }
+main > section:not(#ascii-player) { --bg:#120a14; --card:#1d1220; --linen:#26172b; --border:#3a2340; --border-strong:#5b3366; --text:#F6E9F2; --muted:#b79bb0; --cranberry:#FF4FA3; --cranberry-dark:#d6347f; --pine:#5fd6a0; --pine-light:#14261e; --gold:#FFD23F; --gold-light:#2a2410; --rose:#FF8FC0; --rose-light:#2d1424; --shadow:0 8px 28px rgba(0,0,0,.4); --shadow-sm:0 2px 10px rgba(0,0,0,.3); border-color:#FF2E93; box-shadow:0 0 0 6px #000, 0 0 60px rgba(255,46,147,.45), 0 30px 80px #000; }
+.chime-key { background:linear-gradient(180deg,#2b1a31,#1d1220); border-bottom-color:#FF2E93; }
+.hero-intro { text-align:center; }
+.hero-intro h1 { text-shadow:3px 3px 0 #FF2E93, 6px 6px 0 #000; }
+.hero-for { display:inline-block; margin-top:8px; padding:4px 14px; border-radius:99px; background:#FF2E93; color:#fff; font:700 .85rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.08em; box-shadow:0 3px 0 #000; }
+.yt-controls-bar { top:calc(clamp(2.1rem,7vw,4.6rem) * 2.35 + 56px); }
+.playlist-item.active { border-color:#FF2E93; }
+.pop-x { background:#FF2E93; box-shadow:0 4px 0 #8d1659; }
+
+/* roblox-style loading screen and badge */
+#boot { position:fixed; inset:0; z-index:300; background:#050205; display:grid; place-items:center; text-align:center; color:#fff; font-family:'JetBrains Mono',monospace; transition:opacity .5s; cursor:pointer; }
+#boot.out { opacity:0; pointer-events:none; }
+.boot-logo { font-weight:800; font-size:clamp(1.8rem,8vw,3.6rem); letter-spacing:.06em; line-height:1.1; text-shadow:4px 4px 0 #FF2E93; margin-bottom:28px; }
+.boot-bar { width:min(420px,80vw); height:24px; border:3px solid #fff; margin:0 auto 14px; padding:3px; }
+.boot-bar i { display:block; height:100%; width:0; background:repeating-linear-gradient(90deg,#FF2E93 0 14px,#050205 14px 18px); transition:width .18s steps(6); }
+.boot-tip { min-height:1.4em; color:#ffb3d9; font-size:.85rem; }
+#boot small { color:#7a5a70; display:block; margin-top:18px; }
+.badge { position:fixed; top:14px; right:14px; z-index:250; display:flex; gap:10px; align-items:center; background:#14091a; border:2px solid #FF2E93; border-radius:12px; padding:10px 14px; color:#fff; font:600 .8rem 'Plus Jakarta Sans',sans-serif; max-width:min(300px,calc(100vw - 28px)); transform:translateX(130%); transition:transform .5s cubic-bezier(.2,1.4,.4,1); }
+.badge.show { transform:none; }
+.badge b { display:block; color:#FFD23F; }
+.badge span { font-size:1.8rem; }
+</style>
+</head>
+<body>
+
+<canvas id="global-snow-canvas"></canvas>
+<canvas id="petal-burst-canvas"></canvas>
+<div id="toast" class="toast"></div>
+
+<nav class="topbar">
+  <a href="#ascii-player" class="brand">merry christmas.</a>
+  <div class="nav-links">
+    <a href="#ascii-player">ASCII Cinema</a>
+    <a href="#bouquet">Bouquet</a>
+    <a href="#envelopes">Envelopes</a>
+    <a href="#tree">Tree</a>
+    <a href="#arcade">Game</a>
+    <a href="#globe">Snow Globe</a>
+    <a href="#music-box">Music Box</a>
+    <a href="#lanterns">Lanterns</a>
+    <a href="#letter">Letter</a>
+  </div>
+  <div class="nav-actions">
+    <button id="snow-toggle-btn" class="btn sm pine-active">Snow: On</button>
+    <button id="mute-toggle-btn" class="btn sm">Sound: On</button>
+  </div>
+</nav>
+
+<main>
+  <section id="ascii-player" style="padding-top:46px;">
+    <div class="hero-intro">
+      <div class="sec-kicker">Made just for you</div>
+      <h1>Merry<br><em>Christmas</em></h1>
+      <p>I built a little winter corner for you — starting with six 3D flowers made of keyboard characters that you can drag to spin, plus a bouquet studio, notes, a game, a snow globe, and a music box below.</p>
+    </div>
+
+    <div class="yt-layout">
+      <div class="yt-player-card">
+        <div class="yt-screen-wrap" id="yt-screen-wrap">
+          <canvas id="ascii-video-canvas"></canvas>
+          <video id="custom-video-el" playsinline muted loop style="display:none;"></video>
+        </div>
+
+        <div class="yt-controls-bar">
+          <div class="yt-scrubber-row">
+            <input type="range" id="yt-scrubber" class="yt-scrubber" min="0" max="1000" value="0">
+            <div class="yt-timecode" id="yt-timecode">0:11 / 0:24</div>
+          </div>
+
+          <div class="yt-buttons-row">
+            <div class="yt-btn-group">
+              <button id="yt-play-btn" class="btn sm primary">Pause</button>
+              <button id="yt-speed-btn" class="btn sm">1x</button>
+              <button id="yt-style-btn" class="btn sm active">Full Color</button>
+              <button id="yt-density-btn" class="btn sm">Standard</button>
+            </div>
+            <div class="yt-btn-group">
+              <button id="yt-copy-btn" class="btn sm">Copy Frame</button>
+              <label class="btn sm" style="cursor:pointer;">
+                Upload Video
+                <input type="file" id="yt-upload-input" accept="video/mp4,video/webm,video/*" style="display:none;">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="yt-meta">
+          <div>
+            <div class="yt-video-title" id="yt-video-title">Crimson rose</div>
+            <div class="yt-video-sub" id="yt-video-sub">Drag the flower to spin it</div>
+          </div>
+          <div style="font-size:0.8rem;color:var(--muted);">Copy Frame gives you the text art</div>
+        </div>
+      </div>
+
+      <div class="yt-playlist">
+        <div class="yt-playlist-head">Six flowers</div>
+        <div id="yt-playlist-items" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bouquet">
+    <div class="sec-kicker">02 &bull; Illustrated Florist</div>
+    <h2 class="sec-title">Winter <em>Bouquet</em> Studio</h2>
+    <p class="sec-sub">Pick a stem or ribbon on the right, then click anywhere above the kraft paper wrap to build your own bouquet. You can write a gift tag and save it as an image.</p>
+
+    <div class="studio-grid">
+      <div class="canvas-frame">
+        <canvas id="bouquet-canvas"></canvas>
+      </div>
+      <div class="tool-stack">
+        <div class="linen-box">
+          <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Select Stems</div>
+          <div class="swatch-grid" id="bouquet-palette"></div>
+        </div>
+        <div class="linen-box">
+          <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Gift Tag Text</div>
+          <input type="text" id="bouquet-tag-input" class="text-input" maxlength="24" value="for you, always">
+        </div>
+        <div class="linen-box" style="display:flex;flex-direction:column;gap:8px;">
+          <button id="bouquet-auto-btn" class="btn pine">Auto-Arrange Bouquet</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button id="bouquet-undo-btn" class="btn">Undo</button>
+            <button id="bouquet-clear-btn" class="btn">Clear</button>
+          </div>
+          <button id="bouquet-download-btn" class="btn primary">Download PNG</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="envelopes">
+    <div class="sec-kicker">03 &bull; Wax &amp; Paper</div>
+    <h2 class="sec-title">Twelve <em>Open-When</em> Envelopes</h2>
+    <p class="sec-sub">Tap any wax-sealed envelope to read a note inside. Nothing overly cheesy — just honest things I wanted you to have.</p>
+
+    <div class="env-topbar">
+      <div class="env-counter" id="env-counter">0 / 12 opened</div>
+      <button id="env-reset-btn" class="btn sm">Reseal All</button>
+    </div>
+
+    <div class="envelopes-grid" id="envelopes-grid"></div>
+  </section>
+
+  <section id="tree">
+    <div class="sec-kicker">04 &bull; Trim the Pine</div>
+    <h2 class="sec-title">Decorate the <em>Christmas Tree</em></h2>
+    <p class="sec-sub">Choose an ornament and click anywhere on the pine branches to hang it. Toggle the fairy lights or switch between crisp morning and starry twilight outside the window.</p>
+
+    <div class="studio-grid">
+      <div class="canvas-frame">
+        <canvas id="tree-canvas"></canvas>
+      </div>
+      <div class="tool-stack">
+        <div class="linen-box">
+          <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Ornaments</div>
+          <div class="swatch-grid" id="tree-palette"></div>
+        </div>
+        <div class="linen-box" style="display:flex;flex-direction:column;gap:8px;">
+          <button id="tree-lights-btn" class="btn gold-active">Fairy Lights: On</button>
+          <button id="tree-topper-btn" class="btn">Topper: Gold Star</button>
+          <button id="tree-snow-btn" class="btn">Snow Dust: Off</button>
+          <button id="tree-sky-btn" class="btn">Window: Cozy Day</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+            <button id="tree-auto-btn" class="btn pine">Auto-Decorate</button>
+            <button id="tree-clear-btn" class="btn">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="arcade">
+    <div class="sec-kicker">05 &bull; Holiday Mini-Game</div>
+    <h2 class="sec-title">Holiday <em>Gift Catcher</em></h2>
+    <p class="sec-sub">Move the sleigh with your mouse, finger, or arrow keys. Catch gifts, hot cocoa, and gold stars while dodging snowballs. Higher scores unlock little holiday vouchers below.</p>
+
+    <div class="card">
+      <div class="arcade-hud">
+        <div class="hud-pills">
+          <div class="hud-pill">Score: <span id="arcade-score" style="color:var(--cranberry);">0</span></div>
+          <div class="hud-pill">Streak: <span id="arcade-streak" style="color:var(--pine);">x1</span></div>
+          <div class="hud-pill">Time: <span id="arcade-time" style="color:var(--gold);">45s</span></div>
+          <div class="hud-pill">Best: <span id="arcade-best">0</span></div>
+        </div>
+        <button id="arcade-start-btn" class="btn primary">Start 45s Round</button>
+      </div>
+
+      <canvas id="arcade-canvas"></canvas>
+
+      <div class="vouchers-grid">
+        <div class="voucher-card" id="v-15">
+          <div class="voucher-pts">15 Points &bull; Locked</div>
+          <div class="voucher-name">Your Pick</div>
+          <div class="voucher-desc">Movie night or a Roblox session. You choose, zero complaints from me.</div>
+        </div>
+        <div class="voucher-card" id="v-35">
+          <div class="voucher-pts">35 Points &bull; Locked</div>
+          <div class="voucher-name">Favorite Snack Run</div>
+          <div class="voucher-desc">Redeemable for your favorite snacks or coffee.</div>
+        </div>
+        <div class="voucher-card" id="v-60">
+          <div class="voucher-pts">60 Points &bull; Locked</div>
+          <div class="voucher-name">Late-Night Call</div>
+          <div class="voucher-desc">Stay up talking about anything or nothing at all.</div>
+        </div>
+        <div class="voucher-card" id="v-90">
+          <div class="voucher-pts">90 Points &bull; Locked</div>
+          <div class="voucher-name">Custom Playlist</div>
+          <div class="voucher-desc">A handpicked winter playlist made just for you. Peep approved.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="globe">
+    <div class="sec-kicker">06 &bull; Glass &amp; Cedar</div>
+    <h2 class="sec-title">Shakeable <em>Snow Globe</em></h2>
+    <p class="sec-sub">Drag your mouse or finger across the glass dome, or press Shake Globe to stir up a quiet snowstorm over the little cabin.</p>
+
+    <div class="globe-center">
+      <canvas id="globe-canvas"></canvas>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+        <button id="globe-shake-btn" class="btn primary">Shake Globe</button>
+        <button id="globe-mode-btn" class="btn">Sky: Crisp Morning</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="music-box">
+    <div class="sec-kicker">07 &bull; Celesta Chimes</div>
+    <h2 class="sec-title">Cozy <em>Music Box</em></h2>
+    <p class="sec-sub">Tap the keys below or press A through K on your keyboard to play gentle chimes, or let one of the classic holiday melodies play by itself.</p>
+
+    <div class="card">
+      <div class="chime-controls">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn sm song-btn" data-song="jingle">Play Jingle Bells</button>
+          <button class="btn sm song-btn" data-song="silent">Play Silent Night</button>
+          <button class="btn sm song-btn" data-song="wish">We Wish You a Merry Christmas</button>
+          <button id="song-stop-btn" class="btn sm">Stop</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--muted);">
+          <label for="tempo-slider">Tempo</label>
+          <input type="range" id="tempo-slider" min="70" max="150" value="105" style="accent-color:var(--cranberry);">
+        </div>
+      </div>
+      <div class="chime-keys" id="chime-keys"></div>
+    </div>
+  </section>
+
+  <section id="lanterns">
+    <div class="sec-kicker">08 &bull; Winter Twilight</div>
+    <h2 class="sec-title">Floating <em>Wish Lanterns</em></h2>
+    <p class="sec-sub">Type a Christmas wish and release a warm paper lantern into the winter sky. Your lanterns stay saved here whenever you come back.</p>
+
+    <div class="card">
+      <canvas id="lantern-canvas"></canvas>
+      <form id="lantern-form" class="wish-bar">
+        <input type="text" id="lantern-input" class="text-input" style="flex:1;min-width:220px;" maxlength="60" placeholder="Write a wish to send up into the sky..." autocomplete="off">
+        <button type="submit" class="btn primary">Release Lantern</button>
+        <button type="button" id="lantern-clear-btn" class="btn">Clear Wishes</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="letter">
+    <div class="letter-card">
+      <h3>Merry Christmas.</h3>
+      <p>I know things can get tangled up sometimes, and I know I'm not always the best at saying what I actually mean out loud when it matters. So I wanted to make something warm and quiet you could just open whenever you feel like it.</p>
+      <p>Even when days are stressful or we're both tired or annoyed at the world, I still care about you more than anything. I still remember the little things you like, and I still want to be someone who makes your day a little lighter.</p>
+      <p>I hope your Christmas is slow, cozy, and peaceful. Get some rest, eat something good, play a few notes on the music box, put on some music, hop on Roblox, and know that someone out here is really glad you exist.</p>
+      <div class="letter-sign">Always wishing you the best.</div>
+
+      <div class="warmth-area">
+        <button id="warmth-btn" class="btn primary warmth-btn">Send Warmth</button>
+        <div style="font-size:0.85rem;color:var(--muted);">Warmth sent: <strong id="warmth-count" style="color:var(--cranberry);">0</strong></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="env-modal-backdrop">
+  <div class="stationery-modal">
+    <div class="modal-tag" id="modal-tag">Envelope #1</div>
+    <div class="modal-title" id="modal-title">Open when...</div>
+    <div class="modal-body" id="modal-body"></div>
+    <div style="display:flex;justify-content:flex-end;">
+      <button id="modal-close-btn" class="btn primary">Close Note</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    remove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  let soundEnabled = true;
+  let audioCtx = null;
+  function getAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  const muteBtn = document.getElementById('mute-toggle-btn');
+  muteBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    muteBtn.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+    muteBtn.classList.toggle('active', !soundEnabled);
+  });
+
+  const snowCanvas = document.getElementById('global-snow-canvas');
+  const snowCtx = snowCanvas.getContext('2d');
+  let snowOn = true;
+  const globalFlakes = [];
+  function resizeGlobalSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+  }
+  for (let i = 0; i < 48; i++) {
+    globalFlakes.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 1.5 + Math.random() * 2.8,
+      vy: 0.4 + Math.random() * 0.8,
+      vx: (Math.random() - 0.5) * 0.4,
+      a: 0.25 + Math.random() * 0.35
+    });
+  }
+  document.getElementById('snow-toggle-btn').addEventListener('click', function() {
+    snowOn = !snowOn;
+    this.textContent = snowOn ? 'Snow: On' : 'Snow: Off';
+    this.classList.toggle('pine-active', snowOn);
+  });
+  function loopGlobalSnow() {
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    if (snowOn) {
+      for (let i = 0; i < globalFlakes.length; i++) {
+        const f = globalFlakes[i];
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.015 + i) * 0.25;
+        if (f.y > snowCanvas.height + 6) {
+          f.y = -6;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = 'rgba(205, 190, 170, ' + f.a + ')';
+        snowCtx.fill();
+      }
+    }
+    requestAnimationFrame(loopGlobalSnow);
+  }
+
+  const asciiCanvas = document.getElementById('ascii-video-canvas');
+  const asciiCtx = asciiCanvas.getContext('2d');
+  const screenWrap = document.getElementById('yt-screen-wrap');
+  const customVideo = document.getElementById('custom-video-el');
+  const scrubber = document.getElementById('yt-scrubber');
+  const timecodeEl = document.getElementById('yt-timecode');
+  const playBtn = document.getElementById('yt-play-btn');
+  const speedBtn = document.getElementById('yt-speed-btn');
+  const styleBtn = document.getElementById('yt-style-btn');
+  const densityBtn = document.getElementById('yt-density-btn');
+  const titleEl = document.getElementById('yt-video-title');
+  const subEl = document.getElementById('yt-video-sub');
+
+  const offCanvas = document.createElement('canvas');
+  const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+
+  const REELS = [
+    { id: 'rose', title: 'Crimson rose', sub: 'Drag the flower to spin it', duration: 24, thumbBg: '#B8323B', thumbTxt: '@}-' },
+    { id: 'sakura', title: 'Sakura branch', sub: 'Five-petal blossoms swaying in a winter wind', duration: 20, thumbBg: '#D96B77', thumbTxt: '*.*' },
+    { id: 'poinsettia', title: 'Christmas poinsettia', sub: 'Red star bracts and gold centres in the snow', duration: 22, thumbBg: '#1E5B3E', thumbTxt: '>*<' },
+    { id: 'peony', title: 'Pink peony', sub: 'Five ruffled layers unfolding', duration: 20, thumbBg: '#C9607A', thumbTxt: '(@)' },
+    { id: 'sunflower', title: 'Sunflower', sub: 'A little summer to keep for December', duration: 24, thumbBg: '#C88928', thumbTxt: '\\|/' },
+    { id: 'tulips', title: 'Three tulips', sub: 'Swaying together', duration: 18, thumbBg: '#93232B', thumbTxt: '\\V/' },
+  ];
+
+  let activeReelIdx = 0;
+  let usingCustomVideo = false;
+  let isPlaying = true;
+  let playbackSpeed = 1;
+  let renderStyle = 0;
+  let hdMode = false;
+  let animTime = 11;
+  let lastFrameMs = performance.now();
+  let lastPlainAscii = '';
+
+  const stylesList = ['Full Color', 'Hot Pink'];
+  const speedsList = [0.5, 1, 1.5];
+  let speedIdx = 1;
+
+  const playlistWrap = document.getElementById('yt-playlist-items');
+  function renderPlaylist() {
+    playlistWrap.innerHTML = '';
+    REELS.forEach((reel, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'playlist-item' + (!usingCustomVideo && idx === activeReelIdx ? ' active' : '');
+      btn.innerHTML =
+        '<div class="playlist-thumb" style="background:' + reel.thumbBg + ';">' + reel.thumbTxt + '</div>' +
+        '<div><div class="playlist-info-title">' + reel.title + '</div><div class="playlist-info-dur">0:' + String(reel.duration).padStart(2, '0') + ' &bull; Animated ASCII</div></div>';
+      btn.addEventListener('click', () => {
+        usingCustomVideo = false;
+        customVideo.pause();
+        activeReelIdx = idx;
+        animTime = 0;
+        isPlaying = true;
+        playBtn.textContent = 'Pause';
+        titleEl.textContent = reel.title;
+        subEl.textContent = reel.sub;
+        renderPlaylist();
+      });
+      playlistWrap.appendChild(btn);
+    });
+  }
+  renderPlaylist();
+
+  playBtn.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    playBtn.textContent = isPlaying ? 'Pause' : 'Play';
+    if (usingCustomVideo) {
+      if (isPlaying) customVideo.play();
+      else customVideo.pause();
+    }
+  });
+
+  speedBtn.addEventListener('click', () => {
+    speedIdx = (speedIdx + 1) % speedsList.length;
+    playbackSpeed = speedsList[speedIdx];
+    speedBtn.textContent = playbackSpeed + 'x';
+    if (usingCustomVideo) customVideo.playbackRate = playbackSpeed;
+  });
+
+  styleBtn.addEventListener('click', () => {
+    renderStyle = (renderStyle + 1) % stylesList.length;
+    styleBtn.textContent = stylesList[renderStyle];
+    screenWrap.classList.toggle('ink-mode', renderStyle === 2);
+  });
+
+  densityBtn.addEventListener('click', () => {
+    hdMode = !hdMode;
+    densityBtn.textContent = hdMode ? 'HD' : 'Standard';
+    densityBtn.classList.toggle('gold-active', hdMode);
+  });
+
+  scrubber.addEventListener('input', () => {
+    const frac = parseFloat(scrubber.value) / 1000;
+    if (usingCustomVideo && customVideo.duration) {
+      customVideo.currentTime = frac * customVideo.duration;
+    } else {
+      animTime = frac * REELS[activeReelIdx].duration;
+    }
+  });
+
+  document.getElementById('yt-copy-btn').addEventListener('click', () => {
+    if (!lastPlainAscii) return;
+    const ta = document.createElement('textarea');
+    ta.value = lastPlainAscii;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('Copied current ASCII frame!');
+    } catch (e) {
+      showToast('Could not copy frame');
+    }
+    document.body.removeChild(ta);
+  });
+
+  document.getElementById('yt-upload-input').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    customVideo.src = url;
+    customVideo.playbackRate = playbackSpeed;
+    customVideo.play().then(() => {
+      usingCustomVideo = true;
+      isPlaying = true;
+      playBtn.textContent = 'Pause';
+      titleEl.textContent = file.name;
+      subEl.textContent = 'Live uploaded video converted to real-time ASCII';
+      renderPlaylist();
+      showToast('Playing uploaded video in ASCII!');
+    }).catch(() => {
+      showToast('Could not play that video format');
+    });
+  });
+
+  function formatSec(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return m + ':' + String(sec).padStart(2, '0');
+  }
+
+  // ---- 3D ASCII flower engine: petal surfaces, lighting, depth buffer ----
+  const PI = Math.PI, TAU = PI * 2, GOLD = 2.39996;
+  let dragYaw = 0, dragPitch = 0;
+  const slopeChar = a => { const d = ((a % PI) + PI) % PI; return d < PI / 8 || d > PI * 7 / 8 ? '-' : d < PI * 3 / 8 ? '\\' : d < PI * 5 / 8 ? '|' : '/'; };
+
+  function asciiFlower(id, t, dur, cols, rows) {
+    const N = cols * rows, depth = new Float32Array(N).fill(-99), ids = new Int16Array(N).fill(-1), out = new Array(N).fill(null);
+    const asp = cols * 0.6 / rows, fit = Math.max(1.5, 1.35 / asp), scale = rows / 2 / fit;
+    const bloom = 0.45 + 0.55 * (0.5 - 0.5 * Math.cos(t / dur * TAU));
+    const spins = id !== 'sakura' && id !== 'sunflower';
+    const yaw = dragYaw + (spins ? t * TAU / dur : Math.sin(t * TAU / dur * 2) * 0.55);
+    const pitch = Math.max(-0.3, Math.min(1.4, (id === 'sakura' ? 0.15 : id === 'tulips' ? 0.25 : 0.6) + dragPitch));
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const view = (x, y, z) => { const a = x * cy + z * sy, b = z * cy - x * sy; return [a, y * cp - b * sp, y * sp + b * cp]; };
+    let part = 0;
+
+    function plot(P, c, light, ch) {
+      const f = 4 / (4 - P[2]);
+      const i = Math.floor((P[0] * f / fit + asp) / (2 * asp) * cols), j = Math.floor((1 - P[1] * f / fit) * rows / 2);
+      if (i < 0 || j < 0 || i >= cols || j >= rows) return;
+      const n = j * cols + i;
+      if (P[2] <= depth[n]) return;
+      depth[n] = P[2]; ids[n] = part;
+      out[n] = { ch: ch || '.,:;=+*#'[Math.min(7, light * 8 | 0)], c: c.map(v => Math.min(255, v * (0.4 + 0.8 * light))) };
+    }
+
+    // o: origin, a: azimuth, e: lift angle, curl: bend along length, kind 1 pointed, 2 notched, 3 ruffled; wrap: cups around the axis
+    function petal(o, a, e, curl, L, W, c, kind, wrap, tx) {
+      part++;
+      const nu = Math.ceil(L * scale * 2.4), nv = Math.ceil(W * scale * 4.4), prev = [];
+      const ct = Math.cos(tx || 0), st = Math.sin(tx || 0);
+      let r = wrap ? 0.05 : 0, h = 0;
+      for (let k = 0; k <= nu; k++) {
+        const u = k / nu, el = e + curl * u * u;
+        r += Math.cos(el) * L / nu; h += Math.sin(el) * L / nu;
+        const half = kind === 1 ? Math.pow(Math.max(0, Math.sin(PI * u)), 0.85)
+          : u < 0.6 ? Math.pow(Math.sin(u / 0.6 * PI / 2), 0.7) : Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.6) / 0.4, 2)));
+        let left = null;
+        for (let m = 0; m <= nv; m++) {
+          const v = m / nv * 2 - 1, s = v * W * half;
+          let x, z, y = h;
+          if (wrap) { const az = a + s / Math.max(r, W * 0.8); x = Math.cos(az) * r; z = Math.sin(az) * r; }
+          else { x = Math.cos(a) * r - Math.sin(a) * s; z = Math.sin(a) * r + Math.cos(a) * s; y += v * v * W * 0.35 * half; }
+          if (kind === 3) y += Math.sin(v * 11 + a) * u * u * 0.05;
+          const P = view(o[0] + x, o[1] + y * ct - z * st, o[2] + y * st + z * ct);
+          const A = prev[m];
+          let light = 0.5;
+          if (A && left) {
+            const ax = P[0] - A[0], ay = P[1] - A[1], az = P[2] - A[2], bx = P[0] - left[0], by = P[1] - left[1], bz = P[2] - left[2];
+            const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, len = Math.hypot(nx, ny, nz) || 1;
+            const flip = nz < 0 ? -1 : 1;
+            light = 0.12 + 0.88 * Math.max(0, flip * (-0.45 * nx + 0.6 * ny + 0.66 * nz) / len);
+          }
+          prev[m] = left = P;
+          if (kind === 2 && u > 1 - 0.22 * Math.max(0, 1 - Math.abs(v) * 2.5)) continue;
+          plot(P, c, light * (0.6 + 0.4 * u));
+        }
+      }
+    }
+    function line(p, q, c, th) {
+      part++;
+      const steps = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) * scale * 2);
+      const A = view(...p), B = view(...q), ch = slopeChar(Math.atan2(A[1] - B[1], B[0] - A[0]));
+      for (let k = 0; k <= steps; k++) for (let w = -1; w <= 1; w++) {
+        const f = k / steps;
+        plot(view(p[0] + (q[0] - p[0]) * f + w * th, p[1] + (q[1] - p[1]) * f, p[2] + (q[2] - p[2]) * f), c, 0.6, ch);
+      }
+    }
+    function dot(o, r, ang, lift, c, ch, tx) {
+      part++;
+      const x = Math.cos(ang) * r, z = Math.sin(ang) * r, ct = Math.cos(tx || 0), st = Math.sin(tx || 0);
+      plot(view(o[0] + x, o[1] + lift * ct - z * st, o[2] + lift * st + z * ct), c, 0.85, ch);
+    }
+    const ring = (n, rot, fn) => { for (let i = 0; i < n; i++) fn(rot + i / n * TAU, i); };
+    const leaf = [65, 160, 90];
+
+    if (id === 'rose') {
+      const o = [0, -0.2, 0];
+      line(o, [0, -1.5, 0], leaf, 0.025);
+      petal([0, -0.75, 0], 0.3, 0.3, -0.7, 0.85, 0.24, leaf, 1);
+      petal([0, -0.9, 0], 3.5, 0.25, -0.6, 0.8, 0.23, leaf, 1);
+      for (let i = 0; i < 19; i++) {
+        const k = i / 19, open = 0.1 + 1.3 * k;
+        petal([0, -0.2 + 0.1 * k, 0], i * GOLD, open + (1 - bloom) * (1.45 - open), (k - 0.8) * bloom * 1.3, 0.98 - 0.4 * k, 0.5 - 0.2 * k, [165 + i * 5, 24 + i * 3, 48 + i * 3], 0, true);
+      }
+    } else if (id === 'sakura') {
+      const brown = [160, 112, 85];
+      [[[-1.6, -0.7, 0], [-0.5, -0.25, 0.1]], [[-0.5, -0.25, 0.1], [0.55, 0.05, -0.1]], [[0.55, 0.05, -0.1], [1.4, 0.55, 0.1]], [[-0.5, -0.25, 0.1], [-0.3, 0.45, -0.2]]]
+        .forEach((b, i) => line(b[0], b[1], brown, i ? 0.02 : 0.035));
+      [[-1, -0.4, 0.25, 0.38], [-0.3, 0.45, 0, 0.45], [0.15, -0.1, 0.4, 0.55], [0.85, 0.35, -0.15, 0.45], [1.4, 0.65, 0.15, 0.28]].forEach((b, n) => {
+        const o = [b[0], b[1] + Math.sin(t * 1.3 + n) * 0.03, b[2]], tx = 1.25 + Math.sin(n * 3) * 0.3;
+        ring(5, n, a => petal(o, a, 0.15 + (1 - bloom) * 0.8, 0.25, b[3], b[3] * 0.42, [255, 170, 195], 2, false, tx));
+        ring(8, n, a => dot(o, b[3] * 0.25, a, 0.08, [255, 218, 110], '*', tx));
+      });
+    } else if (id === 'poinsettia') {
+      const lift = (1 - bloom) * 0.7;
+      ring(6, 0.4, a => petal([0, -0.15, 0], a, 0.05, -0.25, 1.25, 0.3, leaf, 1));
+      ring(7, 0, a => petal([0, 0, 0], a, 0.2 + lift, -0.35, 1.05, 0.25, [215, 38, 55], 1));
+      ring(6, 0.5, a => petal([0, 0.08, 0], a, 0.45 + lift, -0.3, 0.65, 0.18, [255, 75, 88], 1));
+      for (let i = 0; i < 12; i++) dot([0, 0.16, 0], 0.045 * Math.sqrt(i), i * GOLD, 0, [255, 208, 80], 'o');
+    } else if (id === 'peony') {
+      line([0, -0.3, 0], [0, -1.4, 0], leaf, 0.025);
+      [[8, 0.05, 1, 0.44, [228, 100, 140]], [7, 0.35, 0.86, 0.36, [242, 130, 162]], [6, 0.7, 0.7, 0.3, [252, 162, 178]], [5, 1.05, 0.52, 0.22, [255, 195, 185]], [4, 1.3, 0.36, 0.16, [255, 222, 190]]]
+        .forEach((p, i) => ring(p[0], i * 0.8, a => petal([0, -0.3 + i * 0.03, 0], a, p[1] + (1 - bloom) * (1.45 - p[1]), 0.15, p[2], p[3], p[4], 3, true)));
+    } else if (id === 'sunflower') {
+      const o = [0, 0.05, 0], tx = 1.2;
+      line([0, 0, -0.12], [0, -1.5, -0.1], [95, 160, 72], 0.03);
+      petal([0, -0.75, -0.1], 0, 0.3, -0.6, 0.9, 0.27, leaf, 1);
+      petal([0, -0.95, -0.1], PI, 0.3, -0.6, 0.85, 0.26, leaf, 1);
+      ring(16, 0.2, a => petal(o, a, -0.05 + (1 - bloom) * 0.9, 0.1, 1.05, 0.15, [228, 145, 25], 1, false, tx));
+      ring(16, 0, a => petal(o, a, 0.1 + (1 - bloom) * 0.9, 0.1, 0.92, 0.14, [255, 208, 48], 1, false, tx));
+      for (let i = 1; i < 260; i++) { const r = 0.025 * Math.sqrt(i); dot(o, r, i * GOLD, 0.2 - r * r * 0.7, i % 3 ? [150, 95, 45] : [215, 155, 65], i % 2 ? '@' : '%', tx); }
+    } else {
+      [[-0.75, 0.05, 0.2, [240, 80, 112]], [0.75, 0, 0.15, [252, 178, 58]], [0, 0.3, -0.35, [230, 45, 62]]].forEach((f, n) => {
+        const o = [f[0] + Math.sin(t * 1.1 + n * 2) * 0.05, f[1] - 0.15, f[2]];
+        line(o, [f[0] * 0.35, -1.45, f[2] * 0.3], leaf, 0.02);
+        petal([f[0] * 0.35, -1.35, f[2] * 0.3], n * 2.4, 1.25, -0.5, 1.05, 0.17, leaf, 1);
+        ring(6, n, (a, i) => petal(o, a, 0.8 + 0.3 * (i % 2) + (1 - bloom) * 0.3, 0.45 + bloom * 0.1, 0.66, 0.26, f[3], 0, true));
+      });
+    }
+
+    // outline each petal where it sits in front of something else
+    const res = out.slice();
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const n = j * cols + i;
+      if (!out[n]) continue;
+      let gx = 0, gy = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const a = i + dx, b = j + dy, m = b * cols + a;
+        if (a < 0 || b < 0 || a >= cols || b >= rows || (ids[m] !== ids[n] && depth[m] < depth[n] - 0.02)) { gx += dx; gy += dy; }
+      }
+      if (!gx && !gy) continue;
+      const nx = gx / 0.6, ch = Math.abs(gy) > Math.abs(nx) * 2 ? (gy > 0 ? '_' : '-') : Math.abs(nx) > Math.abs(gy) * 2 ? (nx > 0 ? ')' : '(') : nx * gy > 0 ? '/' : '\\';
+      res[n] = { ch, c: out[n].c, line: true };
+    }
+    return res;
+  }
+
+  // drag to spin and tilt
+  let grab = null;
+  asciiCanvas.style.cssText += 'cursor:grab;touch-action:pan-y;';
+  asciiCanvas.addEventListener('pointerdown', e => { grab = [e.clientX, e.clientY]; asciiCanvas.setPointerCapture(e.pointerId); });
+  asciiCanvas.addEventListener('pointermove', e => {
+    if (!grab) return;
+    dragYaw += (e.clientX - grab[0]) * 0.012;
+    dragPitch = Math.max(-0.9, Math.min(0.9, dragPitch + (e.clientY - grab[1]) * 0.008));
+    grab = [e.clientX, e.clientY];
+  });
+  ['pointerup', 'pointercancel'].forEach(n => asciiCanvas.addEventListener(n, () => { grab = null; }));
+
+  function resizeAsciiCanvas() {
+    const rect = screenWrap.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    asciiCanvas.width = Math.max(300, Math.floor(rect.width * dpr));
+    asciiCanvas.height = Math.max(180, Math.floor(rect.height * dpr));
+  }
+
+  const rampStd = ' .:-=+*#%@';
+  const rampHD = ' .\'`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$';
+  let lastDraw = 0;
+
+  function renderAsciiFrame(now) {
+    requestAnimationFrame(renderAsciiFrame);
+    if (now - lastDraw < 40 || document.body.classList.contains('popped')) return;
+    lastDraw = now;
+    const dt = Math.min(0.1, Math.max(0, (now - lastFrameMs) / 1000));
+    lastFrameMs = now;
+    const reel = REELS[activeReelIdx];
+    const video = usingCustomVideo && customVideo.readyState >= 2;
+    const dur = usingCustomVideo ? customVideo.duration || 0 : reel.duration;
+    if (!usingCustomVideo && isPlaying) animTime = (animTime + dt * playbackSpeed) % reel.duration;
+    const pos = usingCustomVideo ? customVideo.currentTime : animTime;
+    if (dur) {
+      scrubber.value = Math.floor(pos / dur * 1000);
+      timecodeEl.textContent = formatSec(pos) + ' / ' + formatSec(dur);
+    }
+
+    const W = asciiCanvas.width, H = asciiCanvas.height;
+    const cssW = screenWrap.clientWidth || 600;
+    const cols = Math.round(Math.max(60, Math.min(150, cssW / 7)) * (hdMode ? 1.4 : 1));
+    const rows = Math.round(cols * 0.6 * H / W);
+    const cellW = W / cols, cellH = H / rows;
+    let cells;
+    if (video) {
+      offCanvas.width = cols; offCanvas.height = rows;
+      offCtx.drawImage(customVideo, 0, 0, cols, rows);
+      const d = offCtx.getImageData(0, 0, cols, rows).data, ramp = hdMode ? rampHD : rampStd;
+      cells = Array.from({ length: cols * rows }, (_, n) => {
+        const c = [d[n * 4], d[n * 4 + 1], d[n * 4 + 2]];
+        const lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+        return { ch: ramp[Math.floor(lum * (ramp.length - 1))], c };
+      });
+    } else {
+      cells = asciiFlower(reel.id, animTime, reel.duration, cols, rows);
+    }
+
+    const ink = renderStyle === 2;
+    asciiCtx.fillStyle = ink ? '#FAF6F0' : '#0A0509';
+    asciiCtx.fillRect(0, 0, W, H);
+    asciiCtx.font = '600 ' + (cellH * 1.02) + 'px "JetBrains Mono", monospace';
+    asciiCtx.textAlign = 'center';
+    asciiCtx.textBaseline = 'middle';
+
+    // falling snow or petals behind the flower
+    if (!video) {
+      const base = reel.id === 'sakura' ? '#B9687C' : ink ? '#B9AFA2' : '#7A6A78';
+      for (let k = 0; k < 40; k++) {
+        const x = (k * 37.7 + Math.sin(animTime + k) * 2 + cols) % cols;
+        const y = (k * 13.3 + animTime * (1.5 + k % 3)) % rows;
+        if (!cells[Math.floor(y) * cols + Math.floor(x)]) {
+          const heart = k % 5 === 0 && reel.id !== 'sakura';
+          asciiCtx.fillStyle = heart ? '#FF2E93' : base;
+          asciiCtx.fillText(reel.id === 'sakura' ? ',' : heart ? '\u2665' : k % 4 ? '.' : '*', x * cellW, y * cellH);
+        }
+      }
+    }
+
+    const lines = [];
+    for (let y = 0; y < rows; y++) {
+      let str = '';
+      for (let x = 0; x < cols; x++) {
+        const cell = cells[y * cols + x];
+        str += cell ? cell.ch : ' ';
+        if (!cell) continue;
+        let c = cell.c;
+        if (renderStyle === 1) { const l = (c[0] * 0.3 + c[1] * 0.6 + c[2] * 0.1) / 255; c = [215 + l * 40, 30 + l * 100, 130 + l * 90]; }
+        if (!video) {
+          asciiCtx.fillStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (ink ? 0.1 : 0.22) + ')';
+          asciiCtx.fillRect(x * cellW, y * cellH, cellW + 1, cellH + 1);
+        }
+        if (cell.ch === ' ') continue;
+        const m = ink ? 0.62 : 1, add = !ink && cell.line ? 55 : 0;
+        asciiCtx.fillStyle = 'rgb(' + Math.min(255, c[0] * m + add | 0) + ',' + Math.min(255, c[1] * m + add | 0) + ',' + Math.min(255, c[2] * m + add | 0) + ')';
+        asciiCtx.fillText(cell.ch, (x + 0.5) * cellW, (y + 0.5) * cellH);
+      }
+      lines.push(str);
+    }
+    lastPlainAscii = lines.join('\n');
+  }
+
+  // still rose printed at the top of the letter
+  (function () {
+    const cells = asciiFlower('rose', 9, 24, 56, 30), pre = document.createElement('pre');
+    let out = '';
+    for (let y = 0; y < 30; y++) out += cells.slice(y * 56, y * 56 + 56).map(c => c ? c.ch : ' ').join('') + '\n';
+    pre.textContent = out;
+    pre.setAttribute('aria-label', 'A rose drawn in text characters');
+    pre.style.cssText = 'font:600 min(10px,1.7vw)/1 "JetBrains Mono",monospace;color:#B8323B;width:max-content;margin:0 auto 18px;';
+    document.querySelector('.letter-card').prepend(pre);
+  })();
+
+  const bouquetCanvas = document.getElementById('bouquet-canvas');
+  const bCtx = bouquetCanvas.getContext('2d');
+  const BOUQUET_ITEMS = [
+    { id: 'rose', name: 'Red Rose', color: '#B8323B' },
+    { id: 'peony', name: 'Pink Peony', color: '#E28496' },
+    { id: 'lily', name: 'White Lily', color: '#F3EDE2' },
+    { id: 'pine', name: 'Pine Sprig', color: '#1E5B3E' },
+    { id: 'holly', name: 'Holly Berries', color: '#2D734F' },
+    { id: 'babys', name: 'Baby\'s Breath', color: '#E8DFD1' },
+    { id: 'ribbon', name: 'Velvet Ribbon', color: '#93232B' }
+  ];
+  let selectedStem = 'rose';
+  let placedStems = [];
+
+  const bPalette = document.getElementById('bouquet-palette');
+  BOUQUET_ITEMS.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn swatch-btn' + (idx === 0 ? ' active' : '');
+    btn.innerHTML = '<span class="dot" style="background:' + item.color + ';"></span>' + item.name;
+    btn.addEventListener('click', () => {
+      selectedStem = item.id;
+      bPalette.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === idx));
+    });
+    bPalette.appendChild(btn);
+  });
+
+  function resizeBouquet() {
+    bouquetCanvas.width = bouquetCanvas.clientWidth;
+    bouquetCanvas.height = bouquetCanvas.clientHeight;
+    drawBouquet();
+  }
+
+  function drawBouquet() {
+    const w = bouquetCanvas.width;
+    const h = bouquetCanvas.height;
+    bCtx.clearRect(0, 0, w, h);
+
+    bCtx.fillStyle = '#FBF8F3';
+    bCtx.fillRect(0, 0, w, h);
+
+    const cx = w * 0.5;
+    const wrapTop = h * 0.56;
+    const wrapBot = h * 0.9;
+
+    bCtx.fillStyle = '#D9B991';
+    bCtx.beginPath();
+    bCtx.moveTo(cx - 110, wrapTop - 16);
+    bCtx.lineTo(cx + 110, wrapTop - 16);
+    bCtx.lineTo(cx + 42, wrapBot);
+    bCtx.lineTo(cx - 42, wrapBot);
+    bCtx.closePath();
+    bCtx.fill();
+
+    placedStems.forEach(st => {
+      const sx = st.rx * w;
+      const sy = st.ry * h;
+      bCtx.strokeStyle = '#3B6E4C';
+      bCtx.lineWidth = 3;
+      bCtx.beginPath();
+      bCtx.moveTo(sx, sy);
+      bCtx.quadraticCurveTo((sx + cx) * 0.5, (sy + wrapTop) * 0.55, cx, wrapTop + 34);
+      bCtx.stroke();
+    });
+
+    placedStems.forEach(st => {
+      const sx = st.rx * w;
+      const sy = st.ry * h;
+      bCtx.save();
+      bCtx.translate(sx, sy);
+      if (st.type === 'rose') {
+        for (let r = 22; r >= 6; r -= 5) {
+          bCtx.fillStyle = r === 22 ? '#9E222B' : r === 17 ? '#B8323B' : r === 12 ? '#D64854' : '#EE7580';
+          for (let p = 0; p < 5; p++) {
+            const a = (p / 5) * Math.PI * 2 + r;
+            bCtx.beginPath();
+            bCtx.arc(Math.cos(a) * (r * 0.25), Math.sin(a) * (r * 0.25), r * 0.65, 0, Math.PI * 2);
+            bCtx.fill();
+          }
+        }
+      } else if (st.type === 'peony') {
+        for (let p = 0; p < 8; p++) {
+          const a = (p / 8) * Math.PI * 2;
+          bCtx.fillStyle = p % 2 === 0 ? '#F2A2B2' : '#E28496';
+          bCtx.beginPath();
+          bCtx.arc(Math.cos(a) * 10, Math.sin(a) * 10, 12, 0, Math.PI * 2);
+          bCtx.fill();
+        }
+        bCtx.fillStyle = '#FCE0E6';
+        bCtx.beginPath();
+        bCtx.arc(0, 0, 9, 0, Math.PI * 2);
+        bCtx.fill();
+      } else if (st.type === 'lily') {
+        for (let p = 0; p < 6; p++) {
+          const a = (p / 6) * Math.PI * 2;
+          bCtx.save();
+          bCtx.rotate(a);
+          bCtx.fillStyle = '#FFFFFF';
+          bCtx.strokeStyle = '#DFD5C5';
+          bCtx.lineWidth = 1;
+          bCtx.beginPath();
+          bCtx.ellipse(12, 0, 13, 6, 0, 0, Math.PI * 2);
+          bCtx.fill();
+          bCtx.stroke();
+          bCtx.restore();
+        }
+        bCtx.fillStyle = '#D9A13B';
+        bCtx.beginPath();
+        bCtx.arc(0, 0, 4, 0, Math.PI * 2);
+        bCtx.fill();
+      } else if (st.type === 'pine') {
+        bCtx.strokeStyle = '#1E5B3E';
+        bCtx.lineWidth = 2.5;
+        bCtx.beginPath();
+        bCtx.moveTo(0, 18);
+        bCtx.lineTo(0, -24);
+        bCtx.stroke();
+        for (let k = -20; k <= 12; k += 5) {
+          bCtx.beginPath();
+          bCtx.moveTo(0, k);
+          bCtx.lineTo(-12, k - 7);
+          bCtx.moveTo(0, k);
+          bCtx.lineTo(12, k - 7);
+          bCtx.stroke();
+        }
+      } else if (st.type === 'holly') {
+        bCtx.fillStyle = '#256643';
+        bCtx.beginPath();
+        bCtx.ellipse(-10, -4, 12, 6, -0.5, 0, Math.PI * 2);
+        bCtx.ellipse(10, -4, 12, 6, 0.5, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.fillStyle = '#B8323B';
+        bCtx.beginPath();
+        bCtx.arc(-3, 2, 4, 0, Math.PI * 2);
+        bCtx.arc(4, 2, 4, 0, Math.PI * 2);
+        bCtx.arc(0, -3, 4, 0, Math.PI * 2);
+        bCtx.fill();
+      } else if (st.type === 'babys') {
+        bCtx.fillStyle = '#FFFFFF';
+        bCtx.strokeStyle = '#D6CBB8';
+        for (let d = 0; d < 7; d++) {
+          const a = (d / 7) * Math.PI * 2;
+          const r = d === 0 ? 0 : 12;
+          bCtx.beginPath();
+          bCtx.arc(Math.cos(a) * r, Math.sin(a) * r, 3.8, 0, Math.PI * 2);
+          bCtx.fill();
+          bCtx.stroke();
+        }
+      } else if (st.type === 'ribbon') {
+        bCtx.fillStyle = '#93232B';
+        bCtx.beginPath();
+        bCtx.ellipse(-14, 0, 14, 8, -0.3, 0, Math.PI * 2);
+        bCtx.ellipse(14, 0, 14, 8, 0.3, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.fillRect(-5, -5, 10, 10);
+      }
+      bCtx.restore();
+    });
+
+    bCtx.fillStyle = '#E5CBA8';
+    bCtx.strokeStyle = '#C9A97E';
+    bCtx.lineWidth = 1.5;
+    bCtx.beginPath();
+    bCtx.moveTo(cx - 102, wrapTop);
+    bCtx.lineTo(cx, wrapTop + 46);
+    bCtx.lineTo(cx + 102, wrapTop);
+    bCtx.lineTo(cx + 46, wrapBot);
+    bCtx.lineTo(cx - 46, wrapBot);
+    bCtx.closePath();
+    bCtx.fill();
+    bCtx.stroke();
+
+    bCtx.fillStyle = '#B8323B';
+    bCtx.fillRect(cx - 48, wrapTop + 88, 96, 14);
+    bCtx.beginPath();
+    bCtx.ellipse(cx - 18, wrapTop + 95, 18, 9, -0.25, 0, Math.PI * 2);
+    bCtx.ellipse(cx + 18, wrapTop + 95, 18, 9, 0.25, 0, Math.PI * 2);
+    bCtx.fill();
+
+    const tagText = document.getElementById('bouquet-tag-input').value.trim() || 'merry christmas';
+    bCtx.save();
+    bCtx.translate(cx + 58, wrapTop + 110);
+    bCtx.rotate(0.14);
+    bCtx.fillStyle = '#FFFDF9';
+    bCtx.strokeStyle = '#D0C2A8';
+    bCtx.fillRect(-58, -16, 116, 32);
+    bCtx.strokeRect(-58, -16, 116, 32);
+    bCtx.fillStyle = '#1F1A17';
+    bCtx.font = 'italic 13px "Fraunces", serif';
+    bCtx.textAlign = 'center';
+    bCtx.textBaseline = 'middle';
+    bCtx.fillText(tagText, 0, 1);
+    bCtx.restore();
+  }
+
+  bouquetCanvas.addEventListener('click', e => {
+    const rect = bouquetCanvas.getBoundingClientRect();
+    const rx = (e.clientX - rect.left) / rect.width;
+    const ry = (e.clientY - rect.top) / rect.height;
+    placedStems.push({ rx, ry, type: selectedStem });
+    drawBouquet();
+  });
+
+  document.getElementById('bouquet-tag-input').addEventListener('input', drawBouquet);
+  document.getElementById('bouquet-undo-btn').addEventListener('click', () => {
+    placedStems.pop();
+    drawBouquet();
+  });
+  document.getElementById('bouquet-clear-btn').addEventListener('click', () => {
+    placedStems = [];
+    drawBouquet();
+  });
+  document.getElementById('bouquet-auto-btn').addEventListener('click', () => {
+    placedStems = [
+      { rx: 0.36, ry: 0.32, type: 'pine' },
+      { rx: 0.64, ry: 0.32, type: 'pine' },
+      { rx: 0.50, ry: 0.24, type: 'pine' },
+      { rx: 0.42, ry: 0.44, type: 'holly' },
+      { rx: 0.58, ry: 0.44, type: 'holly' },
+      { rx: 0.40, ry: 0.36, type: 'peony' },
+      { rx: 0.60, ry: 0.36, type: 'peony' },
+      { rx: 0.50, ry: 0.33, type: 'rose' },
+      { rx: 0.45, ry: 0.46, type: 'rose' },
+      { rx: 0.55, ry: 0.46, type: 'rose' },
+      { rx: 0.34, ry: 0.46, type: 'lily' },
+      { rx: 0.66, ry: 0.46, type: 'lily' },
+      { rx: 0.50, ry: 0.28, type: 'babys' },
+      { rx: 0.38, ry: 0.28, type: 'babys' },
+      { rx: 0.62, ry: 0.28, type: 'babys' }
+    ];
+    drawBouquet();
+  });
+  document.getElementById('bouquet-download-btn').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = 'winter-bouquet.png';
+    link.href = bouquetCanvas.toDataURL('image/png');
+    link.click();
+    showToast('Bouquet downloaded!');
+  });
+
+  const ENVELOPE_NOTES = [
+    { prompt: 'Open when you\'re stressed', body: 'Take one slow breath, drop your shoulders, and step away from your phone for five minutes. Whatever is piling up right now can wait. You\'re doing better than you think.' },
+    { prompt: 'Open when you\'re mad at me', body: 'I\'m sorry if I messed up or said the wrong thing. Even when we\'re clashing, I\'m still on your side and I still care about you. Take your time — I\'m right here when you\'re ready.' },
+    { prompt: 'Open when you can\'t sleep', body: 'Close your eyes, put on something quiet, and stop replaying the day. Tomorrow is a fresh page. Go get some real rest, okay?' },
+    { prompt: 'Open when you need a reminder', body: 'You\'re genuinely one of my favorite people in the world. Not just on the easy days, on the messy ones too.' },
+    { prompt: 'Open when it\'s freezing outside', body: 'This is your official excuse to wear the biggest hoodie you own, make something warm to drink, and stay under a blanket.' },
+    { prompt: 'Open when you feel unheard', body: 'I really do pay attention to the little things you like — that\'s why this whole site started with animated ASCII flowers. Your thoughts matter to me.' },
+    { prompt: 'Open when you want to smile', body: 'Just picturing your laugh when something catches you off guard is honestly enough to fix my whole mood.' },
+    { prompt: 'Open on Christmas morning', body: 'Merry Christmas. I hope today feels calm, warm, and genuinely good for you. You deserve a really peaceful holiday.' },
+    { prompt: 'Open when you\'re bored', body: 'Scroll down to the Gift Catcher game and try to beat 90 points — or upload a random video into the ASCII player at the top.' },
+    { prompt: 'Open when you feel alone', body: 'You\'re not alone, even when things feel quiet. You can always text or call me, about anything at all.' },
+    { prompt: 'Open when you\'re overthinking', body: 'Not everything is as heavy as your brain is making it right now. Let the extra noise go for tonight.' },
+    { prompt: 'Open last', body: 'Thank you for being in my life this year. Whatever comes next, I\'m really glad I get to care about you. Merry Christmas.' }
+  ];
+
+  const openedSet = new Set();
+  const envGrid = document.getElementById('envelopes-grid');
+  const envCounter = document.getElementById('env-counter');
+  const modalBackdrop = document.getElementById('env-modal-backdrop');
+  const modalTag = document.getElementById('modal-tag');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-body');
+
+  function renderEnvelopes() {
+    envGrid.innerHTML = '';
+    ENVELOPE_NOTES.forEach((item, idx) => {
+      const isOpen = openedSet.has(idx);
+      const card = document.createElement('div');
+      card.className = 'envelope-card' + (isOpen ? ' opened' : '');
+      card.innerHTML =
+        '<div class="wax-seal">' + (idx + 1) + '</div>' +
+        '<div class="env-prompt">' + item.prompt + '</div>' +
+        '<div class="env-status">' + (isOpen ? 'Opened' : 'Tap to unseal') + '</div>';
+      card.addEventListener('click', () => {
+        openedSet.add(idx);
+        modalTag.textContent = 'Envelope #' + (idx + 1) + ' of 12';
+        modalTitle.textContent = item.prompt;
+        modalBody.textContent = item.body;
+        modalBackdrop.classList.add('open');
+        renderEnvelopes();
+      });
+      envGrid.appendChild(card);
+    });
+    envCounter.textContent = openedSet.size + ' / 12 opened';
+  }
+  renderEnvelopes();
+
+  document.getElementById('modal-close-btn').addEventListener('click', () => modalBackdrop.classList.remove('open'));
+  modalBackdrop.addEventListener('click', e => {
+    if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
+  });
+  document.getElementById('env-reset-btn').addEventListener('click', () => {
+    openedSet.clear();
+    renderEnvelopes();
+  });
+
+  const treeCanvas = document.getElementById('tree-canvas');
+  const tCtx = treeCanvas.getContext('2d');
+  const TREE_ORNS = [
+    { id: 'red', name: 'Red Bauble', color: '#B8323B' },
+    { id: 'gold', name: 'Gold Bauble', color: '#D49B38' },
+    { id: 'rose', name: 'Rose Bauble', color: '#E28496' },
+    { id: 'cane', name: 'Candy Cane', color: '#FFFFFF' },
+    { id: 'bow', name: 'Tiny Bow', color: '#93232B' },
+    { id: 'star', name: 'Gold Star', color: '#E8B84B' },
+    { id: 'cookie', name: 'Gingerbread', color: '#A86A3D' }
+  ];
+  let selectedOrn = 'red';
+  let placedOrns = [];
+  let treeLights = true;
+  let treeTopper = 'star';
+  let treeSnowDust = false;
+  let treeTwilight = false;
+
+  const tPalette = document.getElementById('tree-palette');
+  TREE_ORNS.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn swatch-btn' + (idx === 0 ? ' active' : '');
+    btn.innerHTML = '<span class="dot" style="background:' + item.color + ';"></span>' + item.name;
+    btn.addEventListener('click', () => {
+      selectedOrn = item.id;
+      tPalette.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === idx));
+    });
+    tPalette.appendChild(btn);
+  });
+
+  function resizeTree() {
+    treeCanvas.width = treeCanvas.clientWidth;
+    treeCanvas.height = treeCanvas.clientHeight;
+  }
+
+  function drawTreeFrame(now) {
+    const w = treeCanvas.width;
+    const h = treeCanvas.height;
+    tCtx.clearRect(0, 0, w, h);
+
+    const skyGrad = tCtx.createLinearGradient(0, 0, 0, h);
+    if (treeTwilight) {
+      skyGrad.addColorStop(0, '#222E46');
+      skyGrad.addColorStop(1, '#3D4863');
+    } else {
+      skyGrad.addColorStop(0, '#DDEAF2');
+      skyGrad.addColorStop(1, '#F7F3EC');
+    }
+    tCtx.fillStyle = skyGrad;
+    tCtx.fillRect(0, 0, w, h);
+
+    if (treeTwilight) {
+      tCtx.fillStyle = '#FFF5D1';
+      for (let s = 0; s < 18; s++) {
+        const sx = (s * 67) % w;
+        const sy = (s * 41) % (h * 0.55);
+        tCtx.beginPath();
+        tCtx.arc(sx, sy, 1.5, 0, Math.PI * 2);
+        tCtx.fill();
+      }
+    }
+
+    tCtx.fillStyle = '#EFE7DA';
+    tCtx.fillRect(0, h * 0.84, w, h * 0.16);
+
+    const cx = w * 0.5;
+    tCtx.fillStyle = '#6E4C36';
+    tCtx.fillRect(cx - 22, h * 0.78, 44, h * 0.1);
+
+    const tiers = [
+      { y1: h * 0.14, y2: h * 0.36, halfW: 66 },
+      { y1: h * 0.28, y2: h * 0.56, halfW: 108 },
+      { y1: h * 0.44, y2: h * 0.80, halfW: 152 }
+    ];
+    tiers.forEach((tr, idx) => {
+      tCtx.fillStyle = idx === 0 ? '#266B49' : idx === 1 ? '#1E5B3E' : '#184A32';
+      tCtx.beginPath();
+      tCtx.moveTo(cx, tr.y1);
+      tCtx.lineTo(cx + tr.halfW, tr.y2);
+      tCtx.lineTo(cx - tr.halfW, tr.y2);
+      tCtx.closePath();
+      tCtx.fill();
+
+      if (treeSnowDust) {
+        tCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+        tCtx.lineWidth = 6;
+        tCtx.beginPath();
+        tCtx.moveTo(cx - tr.halfW + 10, tr.y2 - 2);
+        tCtx.lineTo(cx + tr.halfW - 10, tr.y2 - 2);
+        tCtx.stroke();
+      }
+    });
+
+    if (treeLights) {
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.004);
+      const lightPts = [
+        [0, 0.24], [-0.05, 0.32], [0.06, 0.34],
+        [-0.09, 0.46], [0.01, 0.48], [0.1, 0.45],
+        [-0.14, 0.62], [-0.04, 0.64], [0.06, 0.62], [0.15, 0.64],
+        [-0.18, 0.74], [-0.07, 0.75], [0.05, 0.74], [0.17, 0.75]
+      ];
+      lightPts.forEach((pt, idx) => {
+        const lx = cx + pt[0] * w;
+        const ly = pt[1] * h;
+        const on = (idx % 2 === 0) ? pulse : 1 - pulse;
+        tCtx.fillStyle = 'rgba(255, 224, 130, ' + (0.45 + on * 0.55) + ')';
+        tCtx.beginPath();
+        tCtx.arc(lx, ly, 4.5 + on * 2, 0, Math.PI * 2);
+        tCtx.fill();
+      });
+    }
+
+    if (treeTopper === 'star') {
+      tCtx.fillStyle = '#E6B344';
+      tCtx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? 18 : 8;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const x = cx + Math.cos(a) * r;
+        const y = h * 0.13 + Math.sin(a) * r;
+        if (i === 0) tCtx.moveTo(x, y);
+        else tCtx.lineTo(x, y);
+      }
+      tCtx.closePath();
+      tCtx.fill();
+    } else {
+      tCtx.fillStyle = '#B8323B';
+      tCtx.beginPath();
+      tCtx.ellipse(cx - 14, h * 0.14, 14, 8, -0.3, 0, Math.PI * 2);
+      tCtx.ellipse(cx + 14, h * 0.14, 14, 8, 0.3, 0, Math.PI * 2);
+      tCtx.fill();
+      tCtx.fillRect(cx - 5, h * 0.14 - 5, 10, 10);
+    }
+
+    placedOrns.forEach(o => {
+      const ox = o.rx * w;
+      const oy = o.ry * h;
+      tCtx.save();
+      tCtx.translate(ox, oy);
+      if (o.type === 'red' || o.type === 'gold' || o.type === 'rose') {
+        tCtx.fillStyle = o.type === 'red' ? '#B8323B' : o.type === 'gold' ? '#D49B38' : '#E28496';
+        tCtx.beginPath();
+        tCtx.arc(0, 0, 9, 0, Math.PI * 2);
+        tCtx.fill();
+        tCtx.fillStyle = 'rgba(255,255,255,0.45)';
+        tCtx.beginPath();
+        tCtx.arc(-3, -3, 2.5, 0, Math.PI * 2);
+        tCtx.fill();
+      } else if (o.type === 'cane') {
+        tCtx.strokeStyle = '#FFFFFF';
+        tCtx.lineWidth = 4;
+        tCtx.beginPath();
+        tCtx.arc(0, -4, 5, Math.PI, 0);
+        tCtx.lineTo(5, 10);
+        tCtx.stroke();
+        tCtx.strokeStyle = '#B8323B';
+        tCtx.lineWidth = 2;
+        tCtx.setLineDash([3, 3]);
+        tCtx.stroke();
+        tCtx.setLineDash([]);
+      } else if (o.type === 'bow') {
+        tCtx.fillStyle = '#B8323B';
+        tCtx.beginPath();
+        tCtx.ellipse(-7, 0, 7, 4, -0.3, 0, Math.PI * 2);
+        tCtx.ellipse(7, 0, 7, 4, 0.3, 0, Math.PI * 2);
+        tCtx.fill();
+      } else if (o.type === 'star') {
+        tCtx.fillStyle = '#F2C14E';
+        tCtx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? 10 : 4.5;
+          const a = (i * Math.PI) / 5 - Math.PI / 2;
+          if (i === 0) tCtx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else tCtx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        tCtx.closePath();
+        tCtx.fill();
+      } else if (o.type === 'cookie') {
+        tCtx.fillStyle = '#A86A3D';
+        tCtx.beginPath();
+        tCtx.arc(0, -6, 5, 0, Math.PI * 2);
+        tCtx.fill();
+        tCtx.fillRect(-5, -1, 10, 10);
+      }
+      tCtx.restore();
+    });
+
+    requestAnimationFrame(drawTreeFrame);
+  }
+
+  treeCanvas.addEventListener('click', e => {
+    const rect = treeCanvas.getBoundingClientRect();
+    placedOrns.push({
+      rx: (e.clientX - rect.left) / rect.width,
+      ry: (e.clientY - rect.top) / rect.height,
+      type: selectedOrn
+    });
+  });
+
+  document.getElementById('tree-lights-btn').addEventListener('click', function() {
+    treeLights = !treeLights;
+    this.textContent = treeLights ? 'Fairy Lights: On' : 'Fairy Lights: Off';
+    this.classList.toggle('gold-active', treeLights);
+  });
+  document.getElementById('tree-topper-btn').addEventListener('click', function() {
+    treeTopper = treeTopper === 'star' ? 'bow' : 'star';
+    this.textContent = treeTopper === 'star' ? 'Topper: Gold Star' : 'Topper: Red Bow';
+  });
+  document.getElementById('tree-snow-btn').addEventListener('click', function() {
+    treeSnowDust = !treeSnowDust;
+    this.textContent = treeSnowDust ? 'Snow Dust: On' : 'Snow Dust: Off';
+    this.classList.toggle('pine-active', treeSnowDust);
+  });
+  document.getElementById('tree-sky-btn').addEventListener('click', function() {
+    treeTwilight = !treeTwilight;
+    this.textContent = treeTwilight ? 'Window: Starry Twilight' : 'Window: Cozy Day';
+  });
+  document.getElementById('tree-auto-btn').addEventListener('click', () => {
+    placedOrns = [
+      { rx: 0.48, ry: 0.27, type: 'gold' },
+      { rx: 0.53, ry: 0.33, type: 'red' },
+      { rx: 0.44, ry: 0.41, type: 'rose' },
+      { rx: 0.52, ry: 0.44, type: 'cane' },
+      { rx: 0.58, ry: 0.50, type: 'gold' },
+      { rx: 0.41, ry: 0.53, type: 'bow' },
+      { rx: 0.48, ry: 0.58, type: 'red' },
+      { rx: 0.56, ry: 0.62, type: 'cookie' },
+      { rx: 0.37, ry: 0.67, type: 'gold' },
+      { rx: 0.46, ry: 0.71, type: 'rose' },
+      { rx: 0.55, ry: 0.73, type: 'red' },
+      { rx: 0.63, ry: 0.70, type: 'star' }
+    ];
+  });
+  document.getElementById('tree-clear-btn').addEventListener('click', () => { placedOrns = []; });
+
+  const arcadeCanvas = document.getElementById('arcade-canvas');
+  const aCtx = arcadeCanvas.getContext('2d');
+  const scoreEl = document.getElementById('arcade-score');
+  const streakEl = document.getElementById('arcade-streak');
+  const timeEl = document.getElementById('arcade-time');
+  const bestEl = document.getElementById('arcade-best');
+  const arcadeBtn = document.getElementById('arcade-start-btn');
+
+  let aRunning = false;
+  let aScore = 0;
+  let aStreak = 1;
+  let aTime = 45;
+  let aBest = parseInt(store.get('xmas_catcher_best') || '0', 10);
+  bestEl.textContent = aBest;
+  let sleighX = 0.5;
+  const aKeys = { left: false, right: false };
+  let aItems = [];
+  let aTick = 0;
+  let aTimerInt = null;
+
+  function updateVouchers(scoreVal) {
+    const thresholds = [
+      { id: 'v-15', pts: 15 },
+      { id: 'v-35', pts: 35 },
+      { id: 'v-60', pts: 60 },
+      { id: 'v-90', pts: 90 }
+    ];
+    thresholds.forEach(t => {
+      const el = document.getElementById(t.id);
+      if (scoreVal >= t.pts) {
+        el.classList.add('unlocked');
+        el.querySelector('.voucher-pts').textContent = t.pts + ' Points • Unlocked!';
+      }
+    });
+  }
+  updateVouchers(aBest);
+
+  function resizeArcade() {
+    arcadeCanvas.width = arcadeCanvas.clientWidth;
+    arcadeCanvas.height = arcadeCanvas.clientHeight;
+  }
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') aKeys.left = true;
+    if (e.key === 'ArrowRight') aKeys.right = true;
+  });
+  window.addEventListener('keyup', e => {
+    if (e.key === 'ArrowLeft') aKeys.left = false;
+    if (e.key === 'ArrowRight') aKeys.right = false;
+  });
+  arcadeCanvas.addEventListener('mousemove', e => {
+    if (!aRunning) return;
+    const rect = arcadeCanvas.getBoundingClientRect();
+    sleighX = Math.max(0.08, Math.min(0.92, (e.clientX - rect.left) / rect.width));
+  });
+  arcadeCanvas.addEventListener('touchmove', e => {
+    if (!aRunning || !e.touches.length) return;
+    const rect = arcadeCanvas.getBoundingClientRect();
+    sleighX = Math.max(0.08, Math.min(0.92, (e.touches[0].clientX - rect.left) / rect.width));
+  }, { passive: true });
+
+  arcadeBtn.addEventListener('click', () => {
+    aScore = 0;
+    aStreak = 1;
+    aTime = 45;
+    aItems = [];
+    aRunning = true;
+    scoreEl.textContent = '0';
+    streakEl.textContent = 'x1';
+    timeEl.textContent = '45s';
+    arcadeBtn.textContent = 'Restart Round';
+    clearInterval(aTimerInt);
+    aTimerInt = setInterval(() => {
+      if (!aRunning) return;
+      aTime--;
+      timeEl.textContent = aTime + 's';
+      if (aTime <= 0) {
+        aRunning = false;
+        clearInterval(aTimerInt);
+        showToast('Round complete! Score: ' + aScore);
+      }
+    }, 1000);
+  });
+
+  function loopArcade() {
+    const w = arcadeCanvas.width;
+    const h = arcadeCanvas.height;
+    aCtx.clearRect(0, 0, w, h);
+
+    const bg = aCtx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#EDF3F7');
+    bg.addColorStop(1, '#F8F4EC');
+    aCtx.fillStyle = bg;
+    aCtx.fillRect(0, 0, w, h);
+
+    if (aRunning) {
+      if (aKeys.left) sleighX = Math.max(0.08, sleighX - 0.015);
+      if (aKeys.right) sleighX = Math.min(0.92, sleighX + 0.015);
+      aTick++;
+      if (aTick % 26 === 0) {
+        const r = Math.random();
+        let type = 'gift';
+        if (r > 0.78) type = 'snowball';
+        else if (r > 0.56) type = 'star';
+        else if (r > 0.35) type = 'cocoa';
+        aItems.push({
+          x: 26 + Math.random() * (w - 52),
+          y: -18,
+          vy: 2.4 + Math.random() * 2.1,
+          type
+        });
+      }
+    }
+
+    const px = sleighX * w;
+    const py = h - 34;
+
+    aCtx.fillStyle = '#B8323B';
+    aCtx.beginPath();
+    aCtx.roundRect(px - 36, py - 14, 72, 22, 8);
+    aCtx.fill();
+    aCtx.fillStyle = '#C88928';
+    aCtx.fillRect(px - 40, py + 8, 80, 4);
+
+    for (let i = aItems.length - 1; i >= 0; i--) {
+      const it = aItems[i];
+      if (aRunning) it.y += it.vy;
+
+      aCtx.save();
+      aCtx.translate(it.x, it.y);
+      if (it.type === 'gift') {
+        aCtx.fillStyle = '#1E5B3E';
+        aCtx.fillRect(-11, -11, 22, 22);
+        aCtx.fillStyle = '#C88928';
+        aCtx.fillRect(-2, -11, 4, 22);
+        aCtx.fillRect(-11, -2, 22, 4);
+      } else if (it.type === 'cocoa') {
+        aCtx.fillStyle = '#B8323B';
+        aCtx.fillRect(-9, -8, 18, 18);
+        aCtx.fillStyle = '#FFFFFF';
+        aCtx.fillRect(-7, -11, 14, 4);
+      } else if (it.type === 'star') {
+        aCtx.fillStyle = '#D99B26';
+        aCtx.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const rad = k % 2 === 0 ? 12 : 5;
+          const ang = (k * Math.PI) / 5 - Math.PI / 2;
+          if (k === 0) aCtx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+          else aCtx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+        }
+        aCtx.closePath();
+        aCtx.fill();
+      } else {
+        aCtx.fillStyle = '#FFFFFF';
+        aCtx.strokeStyle = '#B9C8D4';
+        aCtx.lineWidth = 2;
+        aCtx.beginPath();
+        aCtx.arc(0, 0, 11, 0, Math.PI * 2);
+        aCtx.fill();
+        aCtx.stroke();
+      }
+      aCtx.restore();
+
+      if (aRunning && it.y >= py - 18 && it.y <= py + 12 && Math.abs(it.x - px) < 42) {
+        if (it.type === 'snowball') {
+          aScore = Math.max(0, aScore - 5);
+          aStreak = 1;
+        } else {
+          const pts = it.type === 'star' ? 6 : it.type === 'cocoa' ? 4 : 3;
+          aScore += pts * Math.min(3, aStreak);
+          aStreak = Math.min(4, aStreak + 1);
+        }
+        scoreEl.textContent = aScore;
+        streakEl.textContent = 'x' + aStreak;
+        if (aScore > aBest) {
+          aBest = aScore;
+          bestEl.textContent = aBest;
+          store.set('xmas_catcher_best', String(aBest));
+          updateVouchers(aBest);
+        }
+        aItems.splice(i, 1);
+      } else if (it.y > h + 24) {
+        aItems.splice(i, 1);
+      }
+    }
+
+    if (!aRunning) {
+      aCtx.fillStyle = 'rgba(31, 26, 23, 0.72)';
+      aCtx.font = '600 15px "Plus Jakarta Sans", sans-serif';
+      aCtx.textAlign = 'center';
+      aCtx.fillText('Press "Start 45s Round" to play', w / 2, h / 2);
+    }
+    requestAnimationFrame(loopArcade);
+  }
+
+  const globeCanvas = document.getElementById('globe-canvas');
+  const gCtx = globeCanvas.getContext('2d');
+  let globeDusk = false;
+  const gFlakes = [];
+  for (let i = 0; i < 150; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const rad = Math.random() * 140;
+    gFlakes.push({
+      x: Math.cos(a) * rad,
+      y: Math.sin(a) * rad,
+      vx: 0,
+      vy: 0.4 + Math.random() * 0.6,
+      r: 1.5 + Math.random() * 2.2,
+      settled: false
+    });
+  }
+
+  function resizeGlobe() {
+    globeCanvas.width = globeCanvas.clientWidth;
+    globeCanvas.height = globeCanvas.clientHeight;
+  }
+
+  function shakeSnowGlobe(power) {
+    gFlakes.forEach(f => {
+      const a = Math.random() * Math.PI * 2;
+      const spd = (2 + Math.random() * 5.5) * power;
+      f.vx = Math.cos(a) * spd;
+      f.vy = Math.sin(a) * spd - 2.2 * power;
+      f.settled = false;
+    });
+  }
+
+  let globeDragging = false;
+  globeCanvas.addEventListener('mousedown', () => { globeDragging = true; shakeSnowGlobe(1); });
+  window.addEventListener('mouseup', () => { globeDragging = false; });
+  globeCanvas.addEventListener('mousemove', () => { if (globeDragging) shakeSnowGlobe(0.45); });
+  globeCanvas.addEventListener('touchstart', () => shakeSnowGlobe(1), { passive: true });
+  document.getElementById('globe-shake-btn').addEventListener('click', () => shakeSnowGlobe(1.2));
+  document.getElementById('globe-mode-btn').addEventListener('click', function() {
+    globeDusk = !globeDusk;
+    this.textContent = globeDusk ? 'Sky: Starry Dusk' : 'Sky: Crisp Morning';
+  });
+
+  function loopGlobe() {
+    const w = globeCanvas.width;
+    const h = globeCanvas.height;
+    const cx = w * 0.5;
+    const cy = h * 0.44;
+    const R = Math.min(w, h) * 0.36;
+
+    gCtx.clearRect(0, 0, w, h);
+
+    gCtx.save();
+    gCtx.beginPath();
+    gCtx.arc(cx, cy, R, 0, Math.PI * 2);
+    gCtx.clip();
+
+    const sky = gCtx.createLinearGradient(cx, cy - R, cx, cy + R);
+    if (globeDusk) {
+      sky.addColorStop(0, '#1D2942');
+      sky.addColorStop(1, '#394666');
+    } else {
+      sky.addColorStop(0, '#CFE3F0');
+      sky.addColorStop(1, '#F2F6F8');
+    }
+    gCtx.fillStyle = sky;
+    gCtx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+    gCtx.fillStyle = '#FFFFFF';
+    gCtx.beginPath();
+    gCtx.ellipse(cx, cy + R * 0.76, R * 1.05, R * 0.38, 0, 0, Math.PI * 2);
+    gCtx.fill();
+
+    gCtx.fillStyle = '#1E5B3E';
+    [[-65, 22, 24], [-42, 30, 18], [62, 24, 24]].forEach(tr => {
+      gCtx.beginPath();
+      gCtx.moveTo(cx + tr[0], cy + tr[1] - tr[2] * 1.6);
+      gCtx.lineTo(cx + tr[0] + tr[2], cy + tr[1] + 24);
+      gCtx.lineTo(cx + tr[0] - tr[2], cy + tr[1] + 24);
+      gCtx.closePath();
+      gCtx.fill();
+    });
+
+    gCtx.fillStyle = '#7D4E38';
+    gCtx.fillRect(cx - 24, cy + 16, 48, 36);
+    gCtx.fillStyle = '#B8323B';
+    gCtx.beginPath();
+    gCtx.moveTo(cx - 32, cy + 18);
+    gCtx.lineTo(cx, cy - 10);
+    gCtx.lineTo(cx + 32, cy + 18);
+    gCtx.closePath();
+    gCtx.fill();
+    gCtx.fillStyle = '#FFD97D';
+    gCtx.fillRect(cx - 12, cy + 26, 10, 10);
+    gCtx.fillRect(cx + 4, cy + 26, 10, 10);
+
+    gCtx.fillStyle = '#FFFFFF';
+    gCtx.beginPath();
+    gCtx.arc(cx + 38, cy + 44, 9, 0, Math.PI * 2);
+    gCtx.arc(cx + 38, cy + 31, 6.5, 0, Math.PI * 2);
+    gCtx.fill();
+    gCtx.fillStyle = '#B8323B';
+    gCtx.fillRect(cx + 32, cy + 35, 12, 3);
+
+    for (let i = 0; i < gFlakes.length; i++) {
+      const f = gFlakes[i];
+      if (!f.settled) {
+        f.vx *= 0.985;
+        f.vy += 0.04;
+        if (f.vy > 1.4) f.vy = 1.4;
+        f.x += f.vx;
+        f.y += f.vy;
+        const dist = Math.hypot(f.x, f.y);
+        if (dist > R - 6) {
+          f.x = (f.x / dist) * (R - 6);
+          f.y = (f.y / dist) * (R - 6);
+          f.vx *= -0.4;
+        }
+        if (f.y > R * 0.52) {
+          f.y = R * 0.52;
+          f.settled = true;
+        }
+      }
+      gCtx.fillStyle = 'rgba(255,255,255,0.92)';
+      gCtx.beginPath();
+      gCtx.arc(cx + f.x, cy + f.y, f.r, 0, Math.PI * 2);
+      gCtx.fill();
+    }
+    gCtx.restore();
+
+    gCtx.strokeStyle = 'rgba(255,255,255,0.65)';
+    gCtx.lineWidth = 4;
+    gCtx.beginPath();
+    gCtx.arc(cx, cy, R, 0, Math.PI * 2);
+    gCtx.stroke();
+
+    gCtx.fillStyle = '#8C5E3C';
+    gCtx.beginPath();
+    gCtx.roundRect(cx - R * 0.72, cy + R * 0.82, R * 1.44, 48, 12);
+    gCtx.fill();
+    gCtx.fillStyle = '#E8C684';
+    gCtx.font = 'italic 15px "Fraunces", serif';
+    gCtx.textAlign = 'center';
+    gCtx.fillText('December • Warmth', cx, cy + R * 0.82 + 29);
+
+    requestAnimationFrame(loopGlobe);
+  }
+
+  const NOTES_CHIME = [
+    { name: 'C5', kbd: 'A', freq: 523.25 },
+    { name: 'D5', kbd: 'S', freq: 587.33 },
+    { name: 'E5', kbd: 'D', freq: 659.25 },
+    { name: 'F5', kbd: 'F', freq: 698.46 },
+    { name: 'G5', kbd: 'G', freq: 783.99 },
+    { name: 'A5', kbd: 'H', freq: 880.00 },
+    { name: 'B5', kbd: 'J', freq: 987.77 },
+    { name: 'C6', kbd: 'K', freq: 1046.50 }
+  ];
+
+  const chimeWrap = document.getElementById('chime-keys');
+  const keyEls = [];
+
+  function playChime(idx) {
+    const el = keyEls[idx];
+    if (el) {
+      el.classList.add('pressed');
+      setTimeout(() => el.classList.remove('pressed'), 180);
+    }
+    if (!soundEnabled) return;
+    const ctx = getAudio();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc2.type = 'triangle';
+    osc.frequency.setValueAtTime(NOTES_CHIME[idx].freq, now);
+    osc2.frequency.setValueAtTime(NOTES_CHIME[idx].freq * 2, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.16, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+    osc.connect(gain);
+    osc2.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc2.start(now);
+    osc.stop(now + 1.3);
+    osc2.stop(now + 1.3);
+  }
+
+  NOTES_CHIME.forEach((n, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'chime-key';
+    btn.innerHTML = '<div class="chime-note">' + n.name + '</div><div class="chime-kbd">' + n.kbd + '</div>';
+    btn.addEventListener('mousedown', () => playChime(idx));
+    btn.addEventListener('touchstart', e => { e.preventDefault(); playChime(idx); }, { passive: false });
+    chimeWrap.appendChild(btn);
+    keyEls.push(btn);
+  });
+
+  window.addEventListener('keydown', e => {
+    if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+    const k = e.key.toUpperCase();
+    const idx = NOTES_CHIME.findIndex(n => n.kbd === k);
+    if (idx !== -1) playChime(idx);
+  });
+
+  const SONGS = {
+    jingle: [2,2,2,-1,2,2,2,-1,2,4,0,1,2,-1,-1,3,3,3,3,3,2,2,2,2,1,1,2,1,-1,4],
+    silent: [4,5,4,2,-1,4,5,4,2,-1,1,1,6,-1,0,0,4,-1,5,5,7,6,5,4,5,4,2],
+    wish: [0,3,3,4,3,2,1,1,-1,1,4,4,5,4,3,2,0,-1,0,5,5,6,5,4,3,1,0,0,1,4,2,3]
+  };
+  let songTimer = null;
+  function stopSong() {
+    clearTimeout(songTimer);
+    songTimer = null;
+  }
+  document.getElementById('song-stop-btn').addEventListener('click', stopSong);
+  document.querySelectorAll('.song-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopSong();
+      const seq = SONGS[btn.getAttribute('data-song')];
+      let step = 0;
+      function next() {
+        if (step >= seq.length) return;
+        const note = seq[step];
+        if (note >= 0) playChime(note);
+        step++;
+        const tempo = parseInt(document.getElementById('tempo-slider').value, 10);
+        songTimer = setTimeout(next, Math.floor(36000 / tempo));
+      }
+      next();
+    });
+  });
+
+  const lanternCanvas = document.getElementById('lantern-canvas');
+  const lCtx = lanternCanvas.getContext('2d');
+  let lanterns = [];
+  try {
+    const saved = JSON.parse(store.get('xmas_lanterns_v2') || 'null');
+    if (Array.isArray(saved) && saved.length) lanterns = saved;
+  } catch (e) {}
+  if (!lanterns.length) {
+    lanterns = [
+      { text: 'a warm, peaceful december', x: 0.28, y: 0.45, vy: 0.00035 },
+      { text: 'more quiet nights together', x: 0.65, y: 0.34, vy: 0.0003 }
+    ];
+  }
+
+  function resizeLanterns() {
+    lanternCanvas.width = lanternCanvas.clientWidth;
+    lanternCanvas.height = lanternCanvas.clientHeight;
+  }
+
+  document.getElementById('lantern-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = document.getElementById('lantern-input');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    inp.value = '';
+    lanterns.push({
+      text: txt,
+      x: 0.16 + Math.random() * 0.68,
+      y: 0.92,
+      vy: 0.00045 + Math.random() * 0.00025
+    });
+    store.set('xmas_lanterns_v2', JSON.stringify(lanterns));
+    showToast('Wish lantern released!');
+  });
+
+  document.getElementById('lantern-clear-btn').addEventListener('click', () => {
+    lanterns = [];
+    store.remove('xmas_lanterns_v2');
+  });
+
+  function loopLanterns(now) {
+    const w = lanternCanvas.width;
+    const h = lanternCanvas.height;
+    const grad = lCtx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, '#1B253A');
+    grad.addColorStop(0.65, '#2E3A54');
+    grad.addColorStop(1, '#4C4355');
+    lCtx.fillStyle = grad;
+    lCtx.fillRect(0, 0, w, h);
+
+    lCtx.fillStyle = 'rgba(255, 245, 215, 0.75)';
+    for (let s = 0; s < 32; s++) {
+      const sx = (s * 79) % w;
+      const sy = (s * 43) % (h * 0.75);
+      lCtx.beginPath();
+      lCtx.arc(sx, sy, 1.3, 0, Math.PI * 2);
+      lCtx.fill();
+    }
+
+    lanterns.forEach((ln, idx) => {
+      ln.y -= ln.vy;
+      if (ln.y < -0.1) ln.y = 1.05;
+      const lx = ln.x * w + Math.sin(now * 0.001 + idx) * 10;
+      const ly = ln.y * h;
+
+      const glow = lCtx.createRadialGradient(lx, ly, 4, lx, ly, 34);
+      glow.addColorStop(0, 'rgba(255, 200, 105, 0.85)');
+      glow.addColorStop(1, 'rgba(255, 160, 70, 0)');
+      lCtx.fillStyle = glow;
+      lCtx.beginPath();
+      lCtx.arc(lx, ly, 34, 0, Math.PI * 2);
+      lCtx.fill();
+
+      lCtx.fillStyle = '#F5B85B';
+      lCtx.beginPath();
+      lCtx.roundRect(lx - 12, ly - 16, 24, 30, 6);
+      lCtx.fill();
+      lCtx.fillStyle = '#FFF0C2';
+      lCtx.beginPath();
+      lCtx.arc(lx, ly + 4, 5, 0, Math.PI * 2);
+      lCtx.fill();
+
+      lCtx.fillStyle = '#FFF8EB';
+      lCtx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+      lCtx.textAlign = 'center';
+      lCtx.fillText(ln.text, lx, ly + 28);
+    });
+
+    requestAnimationFrame(loopLanterns);
+  }
+
+  const petalCanvas = document.getElementById('petal-burst-canvas');
+  const pCtx = petalCanvas.getContext('2d');
+  const petals = [];
+  const warmthCountEl = document.getElementById('warmth-count');
+  let warmthCount = parseInt(store.get('xmas_warmth_count') || '0', 10);
+  warmthCountEl.textContent = warmthCount;
+
+  function resizePetals() {
+    petalCanvas.width = window.innerWidth;
+    petalCanvas.height = window.innerHeight;
+  }
+
+  document.getElementById('warmth-btn').addEventListener('click', () => {
+    warmthCount++;
+    warmthCountEl.textContent = warmthCount;
+    store.set('xmas_warmth_count', String(warmthCount));
+    for (let i = 0; i < 45; i++) {
+      petals.push({
+        x: Math.random() * petalCanvas.width,
+        y: -20 - Math.random() * 120,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: 1.8 + Math.random() * 2.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.1,
+        size: 6 + Math.random() * 6,
+        color: Math.random() > 0.35 ? '#D96B77' : '#C88928'
+      });
+    }
+    showToast('Warmth sent!');
+  });
+
+  function loopPetals() {
+    pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+    for (let i = petals.length - 1; i >= 0; i--) {
+      const p = petals[i];
+      p.x += p.vx + Math.sin(p.y * 0.02) * 0.8;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      if (p.g) { p.vy = Math.min(5, p.vy + p.g); p.vx *= 0.96; }
+      if (p.y > petalCanvas.height + 30) {
+        petals.splice(i, 1);
+        continue;
+      }
+      pCtx.save();
+      pCtx.translate(p.x, p.y);
+      pCtx.rotate(p.rot);
+      pCtx.fillStyle = p.color;
+      pCtx.beginPath();
+      pCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+      pCtx.fill();
+      pCtx.restore();
+    }
+    requestAnimationFrame(loopPetals);
+  }
+
+
+  // ---- pop-up navigation ----
+  (function () {
+    const body = document.body, wrap = document.getElementById('yt-screen-wrap');
+    function burst(x, y, n) {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 7;
+        petals.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, g: 0.16, rot: a, vrot: (Math.random() - 0.5) * 0.3, size: 4 + Math.random() * 8, color: ['#FF4D6D', '#FFD23F', '#4FD18B', '#FFB3C7', '#FFF6EC'][i % 5] });
+      }
+    }
+    const veil = document.createElement('div'); veil.id = 'veil';
+    const dock = document.createElement('div'); dock.id = 'dock';
+    body.append(veil, dock);
+    function close() {
+      stopSong();
+      body.classList.remove('popped');
+      document.querySelectorAll('main > section.open').forEach(s => s.classList.remove('open'));
+    }
+    [['bouquet', '💐', 'Bouquet', '#FF2E93'], ['envelopes', '💌', 'Notes', '#E5177D'], ['tree', '🎄', 'Tree', '#B5179E'], ['arcade', '🛷', 'Game', '#7B2CBF'],
+     ['globe', '🔮', 'Globe', '#5A189A'], ['music-box', '🎵', 'Music', '#C9184A'], ['lanterns', '🏮', 'Wishes', '#9D174D'], ['letter', '✉️', 'Letter', '#FF2E93']].forEach(d => {
+      const section = document.getElementById(d[0]), x = document.createElement('button'), b = document.createElement('button');
+      x.className = 'pop-x'; x.textContent = '✕'; x.setAttribute('aria-label', 'Close'); x.onclick = close;
+      section.prepend(x);
+      b.innerHTML = '<span>' + d[1] + '</span>' + d[2];
+      b.style.setProperty('--c', d[3]);
+      b.onclick = e => { body.classList.add('popped'); section.classList.add('open'); section.scrollTop = 0; burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 40); };
+      dock.appendChild(b);
+    });
+    veil.onclick = close;
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+    const group = document.querySelector('.yt-btn-group');
+    group.append(document.getElementById('snow-toggle-btn'), document.getElementById('mute-toggle-btn'));
+
+    // tap the flower: confetti pop and the next flower
+    let down = null;
+    asciiCanvas.style.touchAction = 'none';
+    asciiCanvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+    asciiCanvas.addEventListener('pointerup', e => {
+      if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+      burst(e.clientX, e.clientY, 60);
+      const items = document.querySelectorAll('.playlist-item');
+      items[(activeReelIdx + 1) % items.length].click();
+      wrap.classList.remove('boing'); void wrap.offsetWidth; wrap.classList.add('boing');
+    });
+
+    // ---- personal details: change these and the page updates ----
+    const FOR_NAME = 'Lilly', FROM_NAME = 'Zyy';
+    document.title = 'Merry Christmas, ' + FOR_NAME;
+    document.querySelector('.letter-card h3').textContent = 'Merry Christmas, ' + FOR_NAME + '.';
+    document.querySelector('.letter-sign').textContent = 'Always wishing you the best. \u2661 ' + FROM_NAME;
+    const forTag = document.createElement('div');
+    forTag.className = 'hero-for';
+    forTag.textContent = 'for ' + FOR_NAME + ' \u2726 from ' + FROM_NAME;
+    document.querySelector('.hero-intro h1').after(forTag);
+    asciiCanvas.setAttribute('role', 'img');
+    asciiCanvas.setAttribute('aria-label', 'A flower made of text characters. Tap it for the next one, drag to spin it.');
+
+    // ---- loading screen, then a badge ----
+    const boot = document.createElement('div');
+    boot.id = 'boot';
+    boot.innerHTML = '<div><div class="boot-logo">' + FOR_NAME.toUpperCase() + '\u2019S<br>CHRISTMAS</div><div class="boot-bar"><i></i></div><div class="boot-tip"></div><small>tap to skip</small></div>';
+    document.body.appendChild(boot);
+    const tips = ['Joining ' + FOR_NAME + '\u2019s server...', 'Tip: tap the flower to pop it', 'Tip: drag to spin it around', 'Tip: the buttons at the bottom open the gifts'];
+    const bar = boot.querySelector('i'), tipEl = boot.querySelector('.boot-tip');
+    let prog = 0, booted = false;
+    const bootTimer = setInterval(() => {
+      prog = Math.min(100, prog + 4 + Math.random() * 9);
+      bar.style.width = prog + '%';
+      tipEl.textContent = tips[Math.min(tips.length - 1, prog / 26 | 0)];
+      if (prog >= 100) finishBoot();
+    }, 180);
+    function finishBoot() {
+      if (booted) return;
+      booted = true;
+      clearInterval(bootTimer);
+      boot.classList.add('out');
+      setTimeout(() => boot.remove(), 600);
+      setTimeout(() => {
+        burst(innerWidth / 2, innerHeight / 2, 80);
+        const badge = document.createElement('div');
+        badge.className = 'badge';
+        badge.innerHTML = '<span>\uD83C\uDFC6</span><div><b>Badge unlocked</b>Made it to Christmas 2026. From ' + FROM_NAME + '</div>';
+        document.body.appendChild(badge);
+        setTimeout(() => badge.classList.add('show'), 50);
+        setTimeout(() => { badge.classList.remove('show'); setTimeout(() => badge.remove(), 600); }, 5200);
+      }, 500);
+    }
+    boot.onclick = finishBoot;
+  })();
+
+  function resizeAll() {
+    resizeGlobalSnow();
+    resizeAsciiCanvas();
+    resizeBouquet();
+    resizeTree();
+    resizeArcade();
+    resizeGlobe();
+    resizeLanterns();
+    resizePetals();
+  }
+  window.addEventListener('resize', resizeAll);
+
+  window.onload = function() {
+    resizeAll();
+    document.getElementById('bouquet-auto-btn').click();
+    loopGlobalSnow();
+    requestAnimationFrame(renderAsciiFrame);
+    requestAnimationFrame(drawTreeFrame);
+    loopArcade();
+    loopGlobe();
+    requestAnimationFrame(loopLanterns);
+    loopPetals();
+  };
+})();
+</script>
+</body>
+</html>
